@@ -1,8 +1,9 @@
 # Talent Scout Kenya
 
-Self-contained single-file web application for discovering, scouting, and managing Kenyan sports talent across all 47 counties.
+Multi-user web platform & installable PWA connected to Supabase PostgreSQL, Auth, Storage, and Row Level Security.
 
-## Quick Deploy (GitHub Pages)
-1. Create a new public repository on GitHub.
-2. Upload `index.html` from this zip archive to the root of the `main` branch.
-3. Go to **Settings -> Pages**, choose **Deploy from a branch** (`main` / `/ (root)`), and save.
+## Setup
+1. Run `supabase_schema.sql` in your Supabase SQL Editor.
+2. Upload `index.html` to GitHub Pages (root of `main` branch).
+3. Promote your first Super Admin user in Supabase SQL Editor:
+   `update public.profiles set role = 'super_admin', status = 'verified' where email = 'your-email@example.com';`
