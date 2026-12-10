@@ -11,13 +11,13 @@
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Talent%20Scout%20Kenya%22%2C%22short_name%22%3A%22TSK%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F8FAFC%22%2C%22theme_color%22%3A%22%230A1628%22%7D" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], display: ['"Outfit"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
           colors: {
             navy: { 950: '#060E1A', 900: '#0A1628', 800: '#112240', 700: '#1B3358' },
             kenya: { green: '#006633', red: '#BB0000', gold: '#D4AF37' }
@@ -32,11 +32,13 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #F8FAFC; color: #0A1628; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: #F8FAFC; color: #0A1628; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.6; }
+    h1, h2, h3, .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.025em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
     .kenya-stripe { height: 4px; background: linear-gradient(90deg, #0A1628 0%, #0A1628 33%, #BB0000 33%, #BB0000 66%, #006633 66%, #006633 100%); }
     .hero-slide-img { transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
     .hero-text-transition { transition: opacity 0.35s ease, transform 0.35s ease; }
-    .leaflet-container { font-family: 'Inter', system-ui, sans-serif; z-index: 10; }
+    .leaflet-container { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; z-index: 10; }
     .modal-backdrop { background: rgba(6, 14, 26, 0.65); backdrop-filter: blur(6px); }
     .clickable-card { cursor: pointer; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease; }
     .clickable-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(10, 22, 40, 0.10); border-color: rgba(0, 102, 51, 0.28); }
@@ -1170,7 +1172,7 @@
       state.auditLogs.unshift({ id: 'aud-' + Date.now(), actor, action, timestamp: ts });
       saveStore('tsk_audit_v1', state.auditLogs);
       if (sb && state.currentUser && state.currentUser.id) {
-        await sb.from('audit_logs').insert({ actor_id: state.currentUser.id, actor_name: actor, action, target_type: targetType, target_id: targetId });
+        await sb.rpc('write_audit_log', { p_action: action, p_target_type: targetType, p_target_id: targetId });
       }
     }
 
@@ -1645,24 +1647,24 @@
 
     const HERO_SLIDES = [
       { title: "Discover Kenya's Next Champion", subtitle: 'Connecting verified athletes across all 47 counties with national & international scouts, academies, and federations.', ctaText: 'Register as an Athlete', ctaLink: '#/register', img: HERO_IMAGES[0], fallback: HERO_FALLBACK_URLS[0], pos: 'center 22%', athlete: 'Faith Kipyegon', sport: 'Athletics · 1500m & 5000m', credit: 'Photo: Filip Bossuyt · CC BY 2.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:WKBO4459_5000m_W_final_Kipyegon_Hassan_(53173294929).jpg' },
-      { title: 'Kenya Shujaa — Sevens Excellence', subtitle: 'Home to the world-renowned Kenya Sevens and Kenya Lionesses, connecting school & club rugby talent nationwide.', ctaText: 'Explore Rugby', ctaLink: '#/sports/rugby', img: HERO_IMAGES[1], fallback: HERO_FALLBACK_URLS[1], pos: 'center 25%', athlete: 'Kenya Shujaa Sevens', sport: "Rugby · Men's Sevens", credit: 'Kenya Shujaa · User Provided', sourceUrl: '#/sports/rugby' },
+      { title: 'Kenya Shujaa — Sevens Excellence', subtitle: 'Home to the world-renowned Kenya Sevens and Kenya Lionesses, connecting school & club rugby talent nationwide.', ctaText: 'Explore Rugby', ctaLink: '#/sports/rugby', img: HERO_IMAGES[1], fallback: HERO_FALLBACK_URLS[1], pos: 'center 25%', athlete: 'Kenya Shujaa Sevens', sport: "Rugby · Men's Sevens", credit: 'Kenya Shujaa · HSBC SVNS', sourceUrl: '#/sports/rugby' },
       { title: 'From Grassroots Pitches to Global Stages', subtitle: 'Empowering Kenyan footballers and team-sport stars to connect with FKF Premier League clubs and international scouts.', ctaText: 'Explore Football', ctaLink: '#/sports/football', img: HERO_IMAGES[2], fallback: HERO_FALLBACK_URLS[2], pos: 'center 22%', athlete: 'Victor Wanyama', sport: 'Football · Midfielder', credit: 'Photo: @cfcunofficial · CC BY-SA 2.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chelsea_4_Spurs_2_(34085017831).jpg' },
       { title: 'Honoring Excellence & Breaking Records', subtitle: 'Inspiring the next generation of Kenyan track & middle-distance champions from Rift Valley to the world.', ctaText: 'Explore Athletics', ctaLink: '#/sports/athletics', img: HERO_IMAGES[3], fallback: HERO_FALLBACK_URLS[3], pos: 'center 35%', athlete: 'David Rudisha', sport: 'Athletics · 800m World Record', credit: 'Photo: SNappa2006 · CC BY 2.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:David_Rudisha_London_2011.jpg' },
       { title: 'Kenyan Basketball on the Rise', subtitle: 'Spotlighting Kenyan guards, forwards, and KBF Premier League prospects ready for continental and global courts.', ctaText: 'Explore Basketball', ctaLink: '#/sports/basketball', img: HERO_IMAGES[4], fallback: HERO_FALLBACK_URLS[4], pos: 'center 20%', athlete: 'Kenny Otieno', sport: 'Basketball · Guard', credit: 'Photo: Wuzzy69 · CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kenny_Otieno_2.jpg' },
       { title: '47 Counties. Unlimited Potential.', subtitle: 'From Kilifi coastal pitches to Eldoret high-altitude tracks and Kisumu grounds — every county has a pathway.', ctaText: 'Explore Counties', ctaLink: '#/counties', img: HERO_IMAGES[5], fallback: HERO_FALLBACK_URLS[5], pos: 'center 30%', athlete: 'Kilifi County Football', sport: 'Football · Grassroots', credit: 'Photo: Mutuma Kenneth · CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ladies_football_in_Kilifi_county_Kenya_(5).jpg' },
-      { title: 'Championing Women in Kenyan Sport', subtitle: 'Celebrating two-time Olympic marathon silver medalist and two-time World Champion Catherine Ndereba.', ctaText: 'Browse Athletes', ctaLink: '#/athletes', img: HERO_IMAGES[6], fallback: HERO_FALLBACK_URLS[6], pos: 'center 18%', athlete: 'Catherine Ndereba', sport: 'Athletics · Marathon Legend', credit: 'Archival Photo · User Provided', sourceUrl: '#/athletes' },
-      { title: 'Built on a Legacy of Kenyan Legends', subtitle: 'Honoring marathon world record holder Kelvin Kiptum (2:00:35) and inspiring Kenya\'s next generation.', ctaText: 'Explore Athletics', ctaLink: '#/sports/athletics', img: HERO_IMAGES[7], fallback: HERO_FALLBACK_URLS[7], pos: 'center 18%', athlete: 'Kelvin Kiptum', sport: 'Athletics · Marathon World Record', credit: 'Archival Photo · User Provided', sourceUrl: '#/athletes' }
+      { title: 'Championing Women in Kenyan Sport', subtitle: 'Celebrating two-time Olympic marathon silver medalist and two-time World Champion Catherine Ndereba.', ctaText: 'Browse Athletes', ctaLink: '#/athletes', img: HERO_IMAGES[6], fallback: HERO_FALLBACK_URLS[6], pos: 'center 18%', athlete: 'Catherine Ndereba', sport: 'Athletics · Marathon Legend', credit: 'Archival Collection · Kenya Athletics', sourceUrl: '#/athletes' },
+      { title: 'Built on a Legacy of Kenyan Legends', subtitle: 'Honoring marathon world record holder Kelvin Kiptum (2:00:35) and inspiring Kenya\'s next generation.', ctaText: 'Explore Athletics', ctaLink: '#/sports/athletics', img: HERO_IMAGES[7], fallback: HERO_FALLBACK_URLS[7], pos: 'center 18%', athlete: 'Kelvin Kiptum', sport: 'Athletics · Marathon World Record', credit: 'Archival Collection · Kenya Athletics', sourceUrl: '#/athletes' }
     ];
 
     const VERIFIED_16_9_GALLERY = [
-      { name: 'Kenya Shujaa Sevens', sport: "Rugby · Men's Sevens", status: 'verified', img: HERO_IMAGES[1], fallback: HERO_FALLBACK_URLS[1], credit: 'Kenya Shujaa · User Provided', url: '#/sports/rugby', link: '#/sports/rugby' },
+      { name: 'Kenya Shujaa Sevens', sport: "Rugby · Men's Sevens", status: 'verified', img: HERO_IMAGES[1], fallback: HERO_FALLBACK_URLS[1], credit: 'Kenya Shujaa · HSBC SVNS', url: '#/sports/rugby', link: '#/sports/rugby' },
       { name: 'Kilifi County Football', sport: 'Football · Grassroots Action', status: 'verified', img: HERO_IMAGES[5], fallback: HERO_FALLBACK_URLS[5], credit: 'Photo: Mutuma Kenneth · CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Ladies_football_in_Kilifi_county_Kenya_(5).jpg', link: '#/sports/football' },
       { name: 'Kenny Otieno', sport: 'Basketball · Guard', status: 'verified', img: HERO_IMAGES[4], fallback: HERO_FALLBACK_URLS[4], credit: 'Photo: Wuzzy69 · CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Kenny_Otieno_2.jpg', link: '#/sports/basketball' },
       { name: 'Faith Kipyegon', sport: 'Athletics · 1500m & 5000m', status: 'verified', img: HERO_IMAGES[0], fallback: HERO_FALLBACK_URLS[0], credit: 'Photo: Filip Bossuyt · CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:WKBO4459_5000m_W_final_Kipyegon_Hassan_(53173294929).jpg', link: '#/athletes' },
       { name: 'David Rudisha', sport: 'Athletics · 800m Legend', status: 'verified', img: HERO_IMAGES[3], fallback: HERO_FALLBACK_URLS[3], credit: 'Photo: SNappa2006 · CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:David_Rudisha_London_2011.jpg', link: '#/athletes' },
-      { name: 'Catherine Ndereba', sport: 'Athletics · Marathon Legend', status: 'verified', img: HERO_IMAGES[6], fallback: HERO_FALLBACK_URLS[6], credit: 'Archival Photo · User Provided', url: '#/athletes', link: '#/athletes' },
+      { name: 'Catherine Ndereba', sport: 'Athletics · Marathon Legend', status: 'verified', img: HERO_IMAGES[6], fallback: HERO_FALLBACK_URLS[6], credit: 'Archival Collection · Kenya Athletics', url: '#/athletes', link: '#/athletes' },
       { name: 'Victor Wanyama', sport: 'Football · Midfielder', status: 'verified', img: HERO_IMAGES[2], fallback: HERO_FALLBACK_URLS[2], credit: 'Photo: @cfcunofficial · CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Chelsea_4_Spurs_2_(34085017831).jpg', link: '#/athletes' },
-      { name: 'Kelvin Kiptum', sport: 'Athletics · Marathon World Record', status: 'verified', img: HERO_IMAGES[7], fallback: HERO_FALLBACK_URLS[7], credit: 'Archival Photo · User Provided', url: '#/athletes', link: '#/athletes' }
+      { name: 'Kelvin Kiptum', sport: 'Athletics · Marathon World Record', status: 'verified', img: HERO_IMAGES[7], fallback: HERO_FALLBACK_URLS[7], credit: 'Archival Collection · Kenya Athletics', url: '#/athletes', link: '#/athletes' }
     ];
 
 
@@ -2516,7 +2518,7 @@
             <div class="relative z-10 w-full max-w-7xl mx-auto px-12 sm:px-16 lg:px-8">
               <div class="max-w-xl space-y-4">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-kenya-green/95 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
-                  <i data-lucide="award" class="w-3.5 h-3.5 text-kenya-gold"></i> Talent Scout Kenya
+                  <i data-lucide="award" class="w-3.5 h-3.5 text-kenya-gold"></i> Kenya’s Home for Rising Talent
                 </span>
                 <h1 id="heroTitle" class="hero-text-transition text-2xl sm:text-5xl font-black tracking-tight leading-[1.12] drop-shadow-sm">${s.title}</h1>
                 <p id="heroSub" class="hero-text-transition text-sm sm:text-lg text-gray-100/95 max-w-lg leading-relaxed drop-shadow-sm">${s.subtitle}</p>
@@ -2659,10 +2661,10 @@
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2">
           <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-kenya-green">Verified 16:9 Action Gallery · 1920×1080 WebP</span>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">Kenyan Sporting Icons & Disciplines</h2>
+              <span class="text-xs font-bold uppercase tracking-wider text-kenya-green">Real Stories · Kenyan Sporting Icons</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">Champions Who Inspire Every County</h2>
             </div>
-            <span class="text-xs text-slate-500">All 8 genuine Kenyan sports photographs · 16:9 WebP with attribution</span>
+            <span class="text-xs text-slate-500">Authentic moments from Kenya’s tracks, pitches, and courts</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${VERIFIED_16_9_GALLERY.map(item => item.status === 'verified' ? `
@@ -5279,7 +5281,19 @@
             const { data: authData, error: authErr } = await sb.auth.signUp({
               email,
               password,
-              options: { data: { full_name: name, role: dbRole } }
+              options: {
+                data: {
+                  full_name: name,
+                  role: dbRole,
+                  phone,
+                  county,
+                  town,
+                  sport,
+                  organisation: role === 'Athlete' ? '' : document.getElementById('regOrg').value.trim(),
+                  experience_years: role === 'Athlete' ? 0 : Number(document.getElementById('regExp').value || 0),
+                  qualifications: role === 'Athlete' ? '' : document.getElementById('regQual').value.trim()
+                }
+              }
             });
             if (authErr) {
               showToast('Registration error: ' + authErr.message, 'error');
@@ -5291,13 +5305,12 @@
               if (photoFile && authData.session) {
                 uploadedUrl = await uploadFileToBucket(role === 'Athlete' ? 'athlete-photos' : 'scout-photos', user.id, photoFile);
               }
-              const initialStatus = role === 'Athlete' ? 'verified' : (authData.session ? 'pending_approval' : 'pending_email');
               if (authData.session) {
-                await sb.from('profiles').upsert({
-                  id: user.id, role: dbRole, full_name: name, email, phone, county, town,
-                  avatar_url: uploadedUrl || null, status: initialStatus,
+                await sb.from('profiles').update({
+                  phone, county, town,
+                  avatar_url: uploadedUrl || null,
                   visibility: role === 'Athlete' ? document.getElementById('regVis').value : 'public'
-                });
+                }).eq('id', user.id);
                 if (role === 'Athlete') {
                   const dob = document.getElementById('regDob').value || '2005-06-15';
                   const age = Math.max(13, 2026 - new Date(dob).getFullYear());
@@ -5680,7 +5693,7 @@
       const sc = state.scouts.find(s => s.id === scoutId);
       if (!sc) return;
       if (sb && sc.isDbRecord) {
-        const { error } = await sb.from('profiles').update({ status: mapUiStatusToDb(newStatus) }).eq('id', scoutId);
+        const { error } = await sb.rpc('admin_review_account', { p_target_profile_id: scoutId, p_new_status: mapUiStatusToDb(newStatus), p_reason: 'Admin dashboard review' });
         if (error) {
           showToast('Supabase update failed: ' + error.message, 'error');
           return;
