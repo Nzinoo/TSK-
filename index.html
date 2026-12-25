@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Talent Scout Kenya — National Sports Talent Discovery &amp; Scouting Platform</title>
-  <meta name="theme-color" content="#0A1628" />
+  <meta name="theme-color" content="#0C100D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRsQDAABXRUJQVlA4ILgDAABwEwCdASpgAGAAPtVmqlAoJaOipXgLMQAaiWkA1fuCnPKI93wZTFkfiY+t2steOewB4jGet6kJx2LVwR3RiNq0s6ac82+gAc/IN4w+mrzw95TuOmOQxTx/N44QidfIpVCw89AtMBi+kJkGiJR1OlcGMp07MHkXynoSBLOxYC5mEXUEyLJCYcgIAeSnnOOQ3xeKIZXQG0e8dkXp5LZEvn+JBkN8AAD+9fCewsgZmQiPz+LzAPosCQkFE0k6WgSbPaTadcaebIyCwKU2JB6kQJvVsnnlDv2+f9Wtj1ED1oErEnfSb219sD+Y6/XnBDTlhZTCNuINlX5tdNBDGGuxL1f0WHRlZ/SZBNrzJLtbmwUYzv5vbh7PNpKSZuQiZ198Y8leWPEZNLzP95xrt1l41WLXbL18N4dLk2QY920WeO9aVn6ZESbUeMp5EntqsJiqYJ+J2v2FIkUq/qmcv7B9oauwMkit4KM3S8pquTLgWFc0+SxwZPHwtzTKBK0LXPbiVe2RgrTk6wV8y1YeQLsMgNZ1yDQawChHo9tb/hK21Wl1pgjo8+4pWK8cxnSA6A+w7jJKBfvk8RyX7gWxEMt4/x2DrtyCX079qvH/tDvTbRqjONoVnsBv09xKst1Z0FMNeeVR2S7/iX8PA10xUC/cXQ0oqm98HZLk4D6eKFHqLRrsleu83ab4LoXKWJ6SaaRMHmxubwXN5DlBSboPc2o6RGdtvrKch2TCuB9/SBrFItGcP1zRXmrzWui9sGnQ0vm2qcujfbtPlZd9Tb+TBvg0ElTt8ing3zjxbVyYfbgnsMk6VT9pTi+PjvZzGl19dzvtl8xAIPGoe5mcX8oV0lwBpaEh2r2+eUVH5XWNT3A3sVj7RfmtkIKb8FA50s7qlUyADqxIIfwxf09f2BYK1UcXVxGFGvNHwcpCvzp8NZpX5TlHy09VBGplAAc8Rkw05/tqkeCk1OdWJ6RtN86DfRrSN/4dqQSfI56iEea9jhNSWnjOzCDW9JbaK5/KJO3Ct7Gwy6ohxw+SQR1QVTIimzpAJNWID3Gn0ibP/YxVEMFpZgdCxJP3vrd+yW9RR13GRKnTGHwDBq3JqTjG9veqmX0NtWkpj87Svj4FBPUzzCWR03kUahLsmx+SJtV3V6hDWQTLhUHj7gnl0R32BhPwERa5xt9HpUDfHkHx9i6kXK844wX5WJbhv2MU8x7pnp4psDxkgOqCWj5lKTWFNEIefY4aYpfqBQUXtWHCXrXPtmdFh5lMUPFy3Z80IAAA" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Talent%20Scout%20Kenya%22%2C%22short_name%22%3A%22TSK%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F8FAFC%22%2C%22theme_color%22%3A%22%230A1628%22%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Talent%20Scout%20Kenya%22%2C%22short_name%22%3A%22TSK%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F8FAFC%22%2C%22theme_color%22%3A%22%230C100D%22%7D" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], display: ['"Outfit"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
           colors: {
-            navy: { 950: '#060E1A', 900: '#0A1628', 800: '#112240', 700: '#1B3358' },
+            navy: { 950: '#050605', 900: '#0C100D', 800: '#161E18', 700: '#243027' },
             kenya: { green: '#006633', red: '#BB0000', gold: '#D4AF37' }
           }
         }
@@ -32,16 +32,27 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: #F8FAFC; color: #0A1628; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.6; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: linear-gradient(180deg, #FBFBF9 0%, #F4F6F3 55%, #EFF2EE 100%); color: #0C100D; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.6; }
+    /* Smooth Kenyan flow transitions — no harsh color cliffs */
+    .kenya-header-bg { background: linear-gradient(90deg, rgba(8, 12, 9, 0.96) 0%, rgba(12, 20, 14, 0.95) 50%, rgba(16, 9, 9, 0.95) 100%); box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.40); }
+    .kenya-header-fade { height: 14px; background: linear-gradient(180deg, rgba(12, 16, 13, 0.22) 0%, rgba(12, 16, 13, 0) 100%); pointer-events: none; }
+    .kenya-footer-bridge { height: 112px; background: linear-gradient(180deg, rgba(244, 246, 243, 0) 0%, rgba(226, 232, 226, 0.55) 28%, rgba(44, 58, 48, 0.48) 62%, rgba(11, 13, 12, 0.94) 88%, #0B0D0C 100%); pointer-events: none; }
+    .kenya-section-fade-dark { background: linear-gradient(180deg, rgba(12, 16, 13, 0) 0%, #0C100D 100%); }
+    .kenya-stripe-soft { height: 3px; background: linear-gradient(90deg, #0B0B0B 0%, #0B0B0B 26%, rgba(255,255,255,0.92) 30%, #BB0000 34%, #BB0000 64%, rgba(255,255,255,0.92) 68%, #006633 72%, #006633 100%); }
+    .kenya-blend-top { position: relative; }
+    .kenya-blend-top::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, transparent 0%, rgba(0,102,51,0.55) 25%, rgba(187,0,0,0.45) 55%, rgba(255,255,255,0.35) 78%, transparent 100%); pointer-events: none; }
     h1, h2, h3, .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.025em; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    .kenya-stripe { height: 4px; background: linear-gradient(90deg, #0A1628 0%, #0A1628 33%, #BB0000 33%, #BB0000 66%, #006633 66%, #006633 100%); }
+    .kenya-stripe { height: 4px; background: linear-gradient(90deg, #0B0B0B 0%, #0B0B0B 29%, #FFFFFF 29%, #FFFFFF 32%, #BB0000 32%, #BB0000 68%, #FFFFFF 68%, #FFFFFF 71%, #006633 71%, #006633 100%); }
+    .footer-kenya-bg { background: radial-gradient(620px circle at 12% 18%, rgba(0, 102, 51, 0.28), transparent 62%), radial-gradient(540px circle at 88% 12%, rgba(187, 0, 0, 0.20), transparent 60%), linear-gradient(180deg, #0B0D0C 0%, #07120C 58%, #040906 100%); }
+    .footer-link-kenya { transition: color 0.18s ease, transform 0.18s ease; display: inline-block; }
+    .footer-link-kenya:hover { color: #FFFFFF; transform: translateX(2px); }
     .hero-slide-img { transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity; image-rendering: high-quality; }
     .hero-text-transition { transition: opacity 0.35s ease, transform 0.35s ease; }
     .leaflet-container { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; z-index: 10; }
-    .modal-backdrop { background: rgba(6, 14, 26, 0.65); backdrop-filter: blur(6px); }
+    .modal-backdrop { background: rgba(5, 8, 6, 0.72); backdrop-filter: blur(6px); }
     .clickable-card { cursor: pointer; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease; }
-    .clickable-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(10, 22, 40, 0.10); border-color: rgba(0, 102, 51, 0.28); }
+    .clickable-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(0, 102, 51, 0.14); border-color: rgba(0, 102, 51, 0.28); }
     html { scroll-behavior: smooth; }
     button, a[class*="rounded-"], .nav-link {
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -56,9 +67,9 @@
     input, select, textarea {
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
-    .border-gray-200 { border-color: rgba(15, 23, 42, 0.08) !important; }
-    .border-gray-300 { border-color: rgba(15, 23, 42, 0.13) !important; }
-    .shadow-sm { box-shadow: 0 2px 10px -2px rgba(10, 22, 40, 0.05), 0 1px 3px 0 rgba(10, 22, 40, 0.03) !important; }
+    .border-gray-200 { border-color: rgba(12, 16, 13, 0.08) !important; }
+    .border-gray-300 { border-color: rgba(12, 16, 13, 0.13) !important; }
+    .shadow-sm { box-shadow: 0 2px 10px -2px rgba(5, 8, 6, 0.06), 0 1px 3px 0 rgba(5, 8, 6, 0.04) !important; }
     @keyframes panelFadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -78,33 +89,34 @@
     }
     .footer-link:hover { color: #FFFFFF; transform: translateX(3px); }
     .footer-link:active { transform: translateX(1px) scale(0.98); }
-    /* Dark Mode Theme System (Light / Dark / System) */
-    html.dark body { background-color: #0B111E; color: #F1F5F9; }
-    html.dark .bg-slate-50, html.dark .bg-slate-50\/70 { background-color: #11192B !important; }
-    html.dark .bg-white, html.dark .bg-white\/95 { background-color: #162033 !important; color: #F1F5F9; }
-    html.dark .text-navy-900 { color: #F1F5F9 !important; }
-    html.dark .text-gray-800, html.dark .text-gray-700 { color: #CBD5E1 !important; }
-    html.dark .text-gray-600, html.dark .text-gray-500 { color: #94A3B8 !important; }
-    html.dark .border-gray-200, html.dark .border-gray-100, html.dark .border-slate-200\/80 { border-color: rgba(255, 255, 255, 0.1) !important; }
+    /* Dark Mode Theme System — Kenyan Obsidian, Forest Green & Maasai Red */
+    html.dark body { background: linear-gradient(180deg, #070908 0%, #0A0F0C 52%, #060907 100%) !important; color: #F4F5F3; }
+    html.dark .kenya-footer-bridge { background: linear-gradient(180deg, rgba(6, 9, 7, 0) 0%, rgba(12, 24, 17, 0.65) 50%, #0B0D0C 100%); }
+    html.dark .bg-slate-50, html.dark .bg-slate-50\/70 { background-color: #0E1410 !important; }
+    html.dark .bg-white, html.dark .bg-white\/95 { background-color: #141B16 !important; color: #F4F5F3; }
+    html.dark .text-navy-900 { color: #F4F5F3 !important; }
+    html.dark .text-gray-800, html.dark .text-gray-700 { color: #D5DCD6 !important; }
+    html.dark .text-gray-600, html.dark .text-gray-500 { color: #9BA69E !important; }
+    html.dark .border-gray-200, html.dark .border-gray-100, html.dark .border-slate-200\/80 { border-color: rgba(255, 255, 255, 0.09) !important; }
     html.dark .border-gray-300 { border-color: rgba(255, 255, 255, 0.16) !important; }
     html.dark input, html.dark select, html.dark textarea {
-      background-color: #0F172A !important;
-      color: #F1F5F9 !important;
-      border-color: rgba(255, 255, 255, 0.18) !important;
+      background-color: #0B100D !important;
+      color: #F4F5F3 !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
     }
-    html.dark .bg-emerald-50\/70, html.dark .bg-emerald-50 { background-color: rgba(0, 102, 51, 0.18) !important; }
+    html.dark .bg-emerald-50\/70, html.dark .bg-emerald-50 { background-color: rgba(0, 102, 51, 0.20) !important; }
     html.dark .bg-amber-50 { background-color: rgba(212, 175, 55, 0.14) !important; }
-    html.dark .bg-red-50, html.dark .bg-rose-50 { background-color: rgba(187, 0, 0, 0.16) !important; }
-    html.dark .from-slate-50 { --tw-gradient-from: #0B111E var(--tw-gradient-from-position) !important; }
-    html.dark .via-slate-50\/65 { --tw-gradient-via: rgba(11, 17, 30, 0.65) var(--tw-gradient-via-position) !important; }
-    html.dark .to-slate-200\/55 { --tw-gradient-to: rgba(17, 25, 43, 0.7) var(--tw-gradient-to-position) !important; }
-    html.dark .hover\:bg-slate-50:hover { background-color: #1E293B !important; }
-    html.dark .shadow-sm { box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45) !important; }
+    html.dark .bg-red-50, html.dark .bg-rose-50 { background-color: rgba(187, 0, 0, 0.18) !important; }
+    html.dark .from-slate-50 { --tw-gradient-from: #070908 var(--tw-gradient-from-position) !important; }
+    html.dark .via-slate-50\/65 { --tw-gradient-via: rgba(7, 9, 8, 0.65) var(--tw-gradient-via-position) !important; }
+    html.dark .to-slate-200\/55 { --tw-gradient-to: rgba(14, 20, 16, 0.72) var(--tw-gradient-to-position) !important; }
+    html.dark .hover\:bg-slate-50:hover { background-color: #1B251F !important; }
+    html.dark .shadow-sm { box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.55) !important; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col overflow-x-hidden bg-slate-50">
+<body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Navigation -->
-  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white shadow-md shadow-navy-950/15 border-b border-white/10">
+  <header class="sticky top-0 z-40 kenya-header-bg backdrop-blur-md text-white">
     <div class="kenya-stripe w-full"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
@@ -170,54 +182,68 @@
   <main id="appRoot" class="flex-1 w-full overflow-x-hidden"></main>
 
   <!-- Footer -->
-  <div class="h-12 bg-gradient-to-b from-slate-50 to-slate-200/55 mt-12 pointer-events-none"></div>
-  <footer class="bg-gradient-to-b from-navy-900 to-navy-950 text-gray-300 rounded-t-3xl -mt-6 relative z-10 shadow-[0_-10px_30px_-10px_rgba(10,22,40,0.18)] overflow-hidden">
-    <div class="kenya-stripe w-full opacity-90"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+  <div class="kenya-footer-bridge mt-10"></div>
+  <footer class="footer-kenya-bg text-gray-200 relative z-10 overflow-hidden -mt-px">
+    <div class="kenya-stripe-soft w-full opacity-95"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 relative">
       <div>
         <a href="#/" class="inline-flex items-center gap-2.5 mb-3 group">
-          <img src="data:image/webp;base64,UklGRsQDAABXRUJQVlA4ILgDAABwEwCdASpgAGAAPtVmqlAoJaOipXgLMQAaiWkA1fuCnPKI93wZTFkfiY+t2steOewB4jGet6kJx2LVwR3RiNq0s6ac82+gAc/IN4w+mrzw95TuOmOQxTx/N44QidfIpVCw89AtMBi+kJkGiJR1OlcGMp07MHkXynoSBLOxYC5mEXUEyLJCYcgIAeSnnOOQ3xeKIZXQG0e8dkXp5LZEvn+JBkN8AAD+9fCewsgZmQiPz+LzAPosCQkFE0k6WgSbPaTadcaebIyCwKU2JB6kQJvVsnnlDv2+f9Wtj1ED1oErEnfSb219sD+Y6/XnBDTlhZTCNuINlX5tdNBDGGuxL1f0WHRlZ/SZBNrzJLtbmwUYzv5vbh7PNpKSZuQiZ198Y8leWPEZNLzP95xrt1l41WLXbL18N4dLk2QY920WeO9aVn6ZESbUeMp5EntqsJiqYJ+J2v2FIkUq/qmcv7B9oauwMkit4KM3S8pquTLgWFc0+SxwZPHwtzTKBK0LXPbiVe2RgrTk6wV8y1YeQLsMgNZ1yDQawChHo9tb/hK21Wl1pgjo8+4pWK8cxnSA6A+w7jJKBfvk8RyX7gWxEMt4/x2DrtyCX079qvH/tDvTbRqjONoVnsBv09xKst1Z0FMNeeVR2S7/iX8PA10xUC/cXQ0oqm98HZLk4D6eKFHqLRrsleu83ab4LoXKWJ6SaaRMHmxubwXN5DlBSboPc2o6RGdtvrKch2TCuB9/SBrFItGcP1zRXmrzWui9sGnQ0vm2qcujfbtPlZd9Tb+TBvg0ElTt8ing3zjxbVyYfbgnsMk6VT9pTi+PjvZzGl19dzvtl8xAIPGoe5mcX8oV0lwBpaEh2r2+eUVH5XWNT3A3sVj7RfmtkIKb8FA50s7qlUyADqxIIfwxf09f2BYK1UcXVxGFGvNHwcpCvzp8NZpX5TlHy09VBGplAAc8Rkw05/tqkeCk1OdWJ6RtN86DfRrSN/4dqQSfI56iEea9jhNSWnjOzCDW9JbaK5/KJO3Ct7Gwy6ohxw+SQR1QVTIimzpAJNWID3Gn0ibP/YxVEMFpZgdCxJP3vrd+yW9RR13GRKnTGHwDBq3JqTjG9veqmX0NtWkpj87Svj4FBPUzzCWR03kUahLsmx+SJtV3V6hDWQTLhUHj7gnl0R32BhPwERa5xt9HpUDfHkHx9i6kXK844wX5WJbhv2MU8x7pnp4psDxkgOqCWj5lKTWFNEIefY4aYpfqBQUXtWHCXrXPtmdFh5lMUPFy3Z80IAAA" alt="Talent Scout Kenya Logo" class="w-9 h-9 rounded-lg object-cover border border-white/15 shadow-sm group-hover:scale-105 transition-transform" />
-          <span class="font-bold text-white tracking-tight group-hover:text-kenya-gold transition-colors">TALENT SCOUT KENYA</span>
+          <img src="data:image/webp;base64,UklGRsQDAABXRUJQVlA4ILgDAABwEwCdASpgAGAAPtVmqlAoJaOipXgLMQAaiWkA1fuCnPKI93wZTFkfiY+t2steOewB4jGet6kJx2LVwR3RiNq0s6ac82+gAc/IN4w+mrzw95TuOmOQxTx/N44QidfIpVCw89AtMBi+kJkGiJR1OlcGMp07MHkXynoSBLOxYC5mEXUEyLJCYcgIAeSnnOOQ3xeKIZXQG0e8dkXp5LZEvn+JBkN8AAD+9fCewsgZmQiPz+LzAPosCQkFE0k6WgSbPaTadcaebIyCwKU2JB6kQJvVsnnlDv2+f9Wtj1ED1oErEnfSb219sD+Y6/XnBDTlhZTCNuINlX5tdNBDGGuxL1f0WHRlZ/SZBNrzJLtbmwUYzv5vbh7PNpKSZuQiZ198Y8leWPEZNLzP95xrt1l41WLXbL18N4dLk2QY920WeO9aVn6ZESbUeMp5EntqsJiqYJ+J2v2FIkUq/qmcv7B9oauwMkit4KM3S8pquTLgWFc0+SxwZPHwtzTKBK0LXPbiVe2RgrTk6wV8y1YeQLsMgNZ1yDQawChHo9tb/hK21Wl1pgjo8+4pWK8cxnSA6A+w7jJKBfvk8RyX7gWxEMt4/x2DrtyCX079qvH/tDvTbRqjONoVnsBv09xKst1Z0FMNeeVR2S7/iX8PA10xUC/cXQ0oqm98HZLk4D6eKFHqLRrsleu83ab4LoXKWJ6SaaRMHmxubwXN5DlBSboPc2o6RGdtvrKch2TCuB9/SBrFItGcP1zRXmrzWui9sGnQ0vm2qcujfbtPlZd9Tb+TBvg0ElTt8ing3zjxbVyYfbgnsMk6VT9pTi+PjvZzGl19dzvtl8xAIPGoe5mcX8oV0lwBpaEh2r2+eUVH5XWNT3A3sVj7RfmtkIKb8FA50s7qlUyADqxIIfwxf09f2BYK1UcXVxGFGvNHwcpCvzp8NZpX5TlHy09VBGplAAc8Rkw05/tqkeCk1OdWJ6RtN86DfRrSN/4dqQSfI56iEea9jhNSWnjOzCDW9JbaK5/KJO3Ct7Gwy6ohxw+SQR1QVTIimzpAJNWID3Gn0ibP/YxVEMFpZgdCxJP3vrd+yW9RR13GRKnTGHwDBq3JqTjG9veqmX0NtWkpj87Svj4FBPUzzCWR03kUahLsmx+SJtV3V6hDWQTLhUHj7gnl0R32BhPwERa5xt9HpUDfHkHx9i6kXK844wX5WJbhv2MU8x7pnp4psDxkgOqCWj5lKTWFNEIefY4aYpfqBQUXtWHCXrXPtmdFh5lMUPFy3Z80IAAA" alt="Talent Scout Kenya Logo" class="w-9 h-9 rounded-lg object-cover border border-white/25 ring-2 ring-[#006633]/60 shadow-sm group-hover:scale-105 transition-transform" />
+          <span class="font-bold text-white tracking-tight group-hover:text-emerald-300 transition-colors">TALENT SCOUT KENYA</span>
         </a>
-        <p class="text-xs text-gray-400 leading-relaxed">National digital sports ecosystem connecting athletes across all 47 counties of Kenya with verified scouts, coaches, academies, and sports infrastructure.</p>
-        <p class="text-[11px] text-kenya-gold mt-3 font-medium">Compliant with Kenya Data Protection Act, 2019</p>
+        <p class="text-xs text-gray-300/90 leading-relaxed">National digital sports ecosystem connecting athletes across all 47 counties of Kenya with verified scouts, coaches, academies, and sports infrastructure.</p>
+        <div class="inline-flex items-center gap-2 mt-3.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/15">
+          <span class="inline-flex items-center gap-0.5" aria-hidden="true">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0B0B0B] ring-1 ring-white/40"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#BB0000]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#006633]"></span>
+          </span>
+          <span class="text-[11px] text-emerald-300 font-medium">Kenya Data Protection Act, 2019</span>
+        </div>
       </div>
       <div>
-        <h4 class="text-white font-semibold text-sm mb-3">Top Sports</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="#/sports/football" class="footer-link">Football</a></li>
-          <li><a href="#/sports/athletics" class="footer-link">Athletics</a></li>
-          <li><a href="#/sports/rugby" class="footer-link">Rugby</a></li>
-          <li><a href="#/sports/volleyball" class="footer-link">Volleyball</a></li>
-          <li><a href="#/sports/basketball" class="footer-link">Basketball</a> <span class="text-gray-600 mx-1">&bull;</span> <a href="#/sports/boxing" class="footer-link">Boxing</a></li>
-          <li><a href="#/sports/hockey" class="footer-link">Field Hockey</a> <span class="text-gray-600 mx-1">&bull;</span> <a href="#/sports/cricket" class="footer-link">Cricket</a></li>
+        <h4 class="text-white font-semibold text-sm mb-1.5">Top Sports</h4>
+        <div class="h-0.5 w-8 rounded-full bg-[#BB0000] mb-3"></div>
+        <ul class="space-y-2 text-xs text-gray-300">
+          <li><a href="#/sports/football" class="footer-link-kenya">Football</a></li>
+          <li><a href="#/sports/athletics" class="footer-link-kenya">Athletics</a></li>
+          <li><a href="#/sports/rugby" class="footer-link-kenya">Rugby</a></li>
+          <li><a href="#/sports/volleyball" class="footer-link-kenya">Volleyball</a></li>
+          <li><a href="#/sports/basketball" class="footer-link-kenya">Basketball</a> <span class="text-gray-500 mx-1">&bull;</span> <a href="#/sports/boxing" class="footer-link-kenya">Boxing</a></li>
+          <li><a href="#/sports/hockey" class="footer-link-kenya">Field Hockey</a> <span class="text-gray-500 mx-1">&bull;</span> <a href="#/sports/cricket" class="footer-link-kenya">Cricket</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-semibold text-sm mb-3">Infrastructure &amp; Counties</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="#/facilities" class="footer-link">Kenya Sports Facilities Directory</a></li>
-          <li><a href="#/facilities/map" class="footer-link">Interactive 47-County Map</a></li>
-          <li><a href="#/facilities/stadiums" class="footer-link">National &amp; County Stadiums</a></li>
-          <li><a href="#/facilities/community-grounds" class="footer-link">Community Grounds</a></li>
-          <li><a href="#/counties" class="footer-link">Explore All 47 Counties</a></li>
+        <h4 class="text-white font-semibold text-sm mb-1.5">Infrastructure &amp; Counties</h4>
+        <div class="h-0.5 w-8 rounded-full bg-[#006633] mb-3"></div>
+        <ul class="space-y-2 text-xs text-gray-300">
+          <li><a href="#/facilities" class="footer-link-kenya">Kenya Sports Facilities Directory</a></li>
+          <li><a href="#/facilities/map" class="footer-link-kenya">Interactive 47-County Map</a></li>
+          <li><a href="#/facilities/stadiums" class="footer-link-kenya">National &amp; County Stadiums</a></li>
+          <li><a href="#/facilities/community-grounds" class="footer-link-kenya">Community Grounds</a></li>
+          <li><a href="#/counties" class="footer-link-kenya">Explore All 47 Counties</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-semibold text-sm mb-3">Governance &amp; Contact</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="#/privacy" class="footer-link">Privacy Policy &amp; Data Protection</a></li>
-          <li><button type="button" onclick="openSubmissionModal()" class="footer-link text-left">Submit Missing Facility</button></li>
-          <li class="text-gray-400">Nairobi, Kenya &bull; info@talentscoutkenya.ke</li>
+        <h4 class="text-white font-semibold text-sm mb-1.5">Governance &amp; Contact</h4>
+        <div class="h-0.5 w-8 rounded-full bg-white/80 mb-3"></div>
+        <ul class="space-y-2 text-xs text-gray-300">
+          <li><a href="#/privacy" class="footer-link-kenya">Privacy Policy &amp; Data Protection</a></li>
+          <li><button type="button" onclick="openSubmissionModal()" class="footer-link-kenya text-left">Submit Missing Facility</button></li>
+          <li class="text-gray-300/80">Nairobi, Kenya &bull; info@talentscoutkenya.ke</li>
           <li class="text-gray-400">Supabase PostgreSQL + PostGIS Architecture</li>
         </ul>
       </div>
     </div>
-    <div class="border-t border-white/10 py-4 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
-        <span>&copy; 2026 Talent Scout Kenya. Discover talent. Connect opportunities. Build champions.</span>
-        <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white border border-white/10 transition">
-          <span>Back to top</span><i data-lucide="arrow-up" class="w-3.5 h-3.5 text-kenya-gold"></i>
+    <div class="border-t border-white/10 bg-black/35 py-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-300/85">
+        <div class="flex items-center gap-2.5 text-center sm:text-left">
+          <span class="hidden sm:inline-block w-2 h-2 rounded-full bg-[#BB0000]"></span>
+          <span>&copy; 2026 Talent Scout Kenya. Discover talent. Connect opportunities. Build champions.</span>
+        </div>
+        <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#006633]/25 hover:bg-[#006633]/45 text-white border border-emerald-400/35 transition">
+          <span>Back to top</span><i data-lucide="arrow-up" class="w-3.5 h-3.5 text-emerald-300"></i>
         </button>
       </div>
     </div>
@@ -241,7 +267,14 @@
       './assets/hero/catherine-ndereba.webp',
       './assets/hero/kelvin-kiptum.webp',
       './assets/hero/david-munyua.webp',
-      './assets/hero/kevin-kiarie.webp'
+      './assets/hero/kevin-kiarie.webp',
+      './assets/hero/paul-tergat.webp',
+      './assets/hero/sabastian-sawe.webp',
+      './assets/hero/harambee-starlets.webp',
+      './assets/hero/rising-lionesses-dakar.webp',
+      './assets/hero/ferdinand-omanyala.webp',
+      './assets/hero/emmanuel-wanyonyi.webp',
+      './assets/hero/collins-injera.webp'
     ];
     const HERO_FALLBACK_URLS = [
       'https://upload.wikimedia.org/wikipedia/commons/c/ce/WKBO4459_5000m_W_final_Kipyegon_Hassan_%2853173294929%29.jpg',
@@ -251,10 +284,16 @@
       'https://upload.wikimedia.org/wikipedia/commons/5/51/Kenny_Otieno_2.jpg',
       'https://upload.wikimedia.org/wikipedia/commons/c/c1/Ladies_football_in_Kilifi_county_Kenya_%285%29.jpg',
       './assets/hero/catherine-ndereba.webp',
-      './assets/hero/kelvin-kiptum.webp'
-    ,
+      './assets/hero/kelvin-kiptum.webp',
       './assets/hero/david-munyua.webp',
-      './assets/hero/kevin-kiarie.webp'
+      './assets/hero/kevin-kiarie.webp',
+      './assets/hero/paul-tergat.webp',
+      './assets/hero/sabastian-sawe.webp',
+      './assets/hero/harambee-starlets.webp',
+      './assets/hero/rising-lionesses-dakar.webp',
+      './assets/hero/ferdinand-omanyala.webp',
+      './assets/hero/emmanuel-wanyonyi.webp',
+      './assets/hero/collins-injera.webp'
     ];
     const STADIUM_IMAGE = 'data:image/webp;base64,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';
 
@@ -325,9 +364,9 @@
       { id: 'leg-3', name: 'Dennis Oliech', sport: 'Football', county: 'Nairobi', years: '2001–2019', bio: 'Celebrated Harambee Stars striker who starred for AJ Auxerre in Ligue 1 and UEFA Champions League.', awards: ['2002 CECAFA Cup Champion', 'Order of the Grand Warrior (OGW)'], highlights: 'Founded Dennis Cup grassroots youth tournament.' },
       { id: 'leg-4', name: 'Eliud Kipchoge', sport: 'Athletics', county: 'Nandi', years: '2002–Present', bio: 'Two-time Olympic Marathon Gold Medalist (2016, 2020) and first human to run a marathon under two hours (INEOS 1:59).', awards: ['2x Olympic Gold', 'Elder of the Golden Heart (EGH)'], highlights: 'Set 2:01:39 Marathon World Record in Berlin 2018.' },
       { id: 'leg-5', name: 'Kipchoge Keino', sport: 'Athletics', county: 'Nandi', years: '1962–1973', bio: 'Foundational patriarch of Kenyan running, 2x Olympic Gold Medalist (1968 1500m, 1972 Steeplechase) and longtime NOCK Chairman.', awards: ['Olympic Laurel 2016', 'World Athletics Hall of Fame'], highlights: 'Kip Keino Classic Continental Tour named in his honor.' },
-      { id: 'leg-6', name: 'Catherine Ndereba', sport: 'Athletics', county: 'Nyeri', years: '1995–2014', bio: 'Four-time Boston Marathon winner, 2x World Champion, and 2x Olympic Marathon Silver Medalist.', awards: ['Order of the Grand Warrior (OGW)', '4x Boston Marathon'], highlights: 'Broke Marathon World Record (2:18:47) in Chicago 2001.' },
+      { id: 'leg-6', name: 'Catherine Ndereba', sport: 'Athletics', county: 'Nyeri', years: '1995–2014', bio: 'Four-time Boston Marathon winner, 2x World Champion, and 2x Olympic Marathon Silver Medalist.', awards: ['Order of the Grand Warrior (OGW)', '4x Boston Marathon'], highlights: 'Broke Marathon World Record (2:18:47) in Chicago 2001.', photo: './assets/hero/catherine-ndereba-800.webp' },
       { id: 'leg-7', name: 'David Rudisha', sport: 'Athletics', county: 'Narok', years: '2006–2021', bio: '800m World Record holder (1:40.91) and two-time Olympic 800m Gold Medalist (London 2012, Rio 2016).', awards: ['IAAF World Athlete of the Year 2010', '2x Olympic Gold'], highlights: 'Led wire-to-wire in the historic 2012 Olympic 800m final.' },
-      { id: 'leg-8', name: 'Collins Injera', sport: 'Rugby', county: 'Vihiga', years: '2006–2022', bio: 'Kenya Sevens icon and one of the all-time leading try scorers in World Rugby Sevens Series history with 279 tries.', awards: ['Order of the Grand Warrior (OGW)', '2016 Singapore Sevens Winner'], highlights: '424 World Series matches and 1,443 points for Shujaa.' },
+      { id: 'leg-8', name: 'Collins Injera', sport: 'Rugby', county: 'Vihiga', years: '2006–2022', bio: 'Kenya Sevens icon and one of the all-time leading try scorers in World Rugby Sevens Series history with 279 tries.', awards: ['Order of the Grand Warrior (OGW)', '2016 Singapore Sevens Winner'], highlights: '424 World Series matches and 1,443 points for Shujaa.', photo: './assets/hero/collins-injera-800.webp' },
       { id: 'leg-9', name: 'Humphrey Kayange', sport: 'Rugby', county: 'Vihiga', years: '2004–2016', bio: 'Former Shujaa captain, World Rugby Hall of Fame inductee (2021), and IOC Member.', awards: ['World Rugby Hall of Fame', 'IOC Member'], highlights: '159 World Series tries and key advocate for Olympic Rugby Sevens.' },
       { id: 'leg-10', name: 'Willy Ambaka', sport: 'Rugby', county: 'Nairobi', years: '2011–2023', bio: 'Dynamic Shujaa forward/wing with 135 World Rugby Sevens Series tries and 2016 Singapore Sevens Cup triumph.', awards: ['2016 Singapore Sevens Cup Winner'], highlights: 'Represented Kenya at 2016 and 2020 Olympic Games.' },
       { id: 'leg-11', name: 'Janet Wanja', sport: 'Volleyball', county: 'Nairobi / Kakamega', years: '2004–2024', bio: 'Beloved Malkia Strikers setter who won five CAVB African Nations Championship titles and competed at Athens 2004.', awards: ['CAVB Best Setter (2007, 2017)', '5x African Champion'], highlights: 'Kenya Pipeline stalwart and Malkia Strikers trainer at Paris 2024.' },
@@ -337,7 +376,16 @@
       { id: 'leg-15', name: 'Avtar Singh Sohal', sport: 'Field Hockey', county: 'Nairobi', years: '1957–1972', bio: 'Kenya Hockey Union legend who captained Kenya at multiple Olympic Games including 1964 Tokyo and 1968 Mexico City.', awards: ['4x Olympian', 'KHU Hall of Fame'], highlights: 'Part of Kenya\'s golden era of international field hockey.' },
       { id: 'leg-16', name: 'Steve Tikolo', sport: 'Cricket', county: 'Nairobi', years: '1995–2014', bio: 'Legendary Kenya cricket captain who led the nation to the 2003 ICC Cricket World Cup semi-finals.', awards: ['ICC Associate Player of the Year'], highlights: '3,428 ODI runs, 94 ODI wickets, 48.24 First-Class batting average.' },
       { id: 'leg-17', name: 'Thomas Odoyo', sport: 'Cricket', county: 'Nairobi', years: '1996–2014', bio: 'Premier Kenyan all-rounder with 145 ODI wickets and 2,420 ODI runs across 136 ODIs.', awards: ['2003 World Cup Semi-Finalist'], highlights: 'Best ODI bowling 4/25 and top-order batting century (111*).' },
-      { id: 'leg-18', name: 'Tylor Ongwae', sport: 'Basketball', county: 'Kisii / Nairobi', years: '2012–Present', bio: 'Kenya Morans forward who hit the historic buzzer-beater against Angola to qualify Kenya for AfroBasket 2021.', awards: ['FIBA AfroBasket 2021 Qualifier Hero'], highlights: 'Professional career across Europe and Africa.' }
+      { id: 'leg-18', name: 'Tylor Ongwae', sport: 'Basketball', county: 'Kisii / Nairobi', years: '2012–Present', bio: 'Kenya Morans forward who hit the historic buzzer-beater against Angola to qualify Kenya for AfroBasket 2021.', awards: ['FIBA AfroBasket 2021 Qualifier Hero'], highlights: 'Professional career across Europe and Africa.' },
+      { id: 'leg-19', name: 'Paul Tergat', sport: 'Athletics', county: 'Baringo', years: '1993–2007', bio: 'Five-time World Cross Country Champion and former marathon world record holder — the first man to run under 2:05 (2:04:55, Berlin 2003).', awards: ['5x World Cross Country Champion', '2x Olympic 10,000m Silver Medalist', 'Former Marathon World Record (2:04:55)'], highlights: 'Pioneered Kenya\'s modern marathon era and later served as President of the National Olympic Committee of Kenya.', photo: './assets/hero/paul-tergat-800.webp' },
+      { id: 'leg-20', name: 'Kelvin Kiptum', sport: 'Athletics', county: 'Elgeyo-Marakwet', years: '2018–2024', bio: 'Marathon world record holder (2:00:35, Chicago 2023) whose historic career inspired a new generation of Kenyan distance runners.', awards: ['Marathon World Record Holder (2:00:35)', 'Chicago & London Marathon Champion'], highlights: 'Broke the marathon world record in just his third competitive marathon.', photo: './assets/hero/kelvin-kiptum-800.webp' },
+      { id: 'leg-21', name: 'Sabastian Sawe', sport: 'Athletics', county: 'Nandi', years: '2021–Present', bio: 'Kenyan road-racing standout pushing the boundaries of modern distance running on the global stage.', awards: ['World Athletics Road Running Champion'], highlights: 'Leading figure in Kenya\'s next wave of elite half-marathon and marathon contenders.', photo: './assets/hero/sabastian-sawe-800.webp' },
+      { id: 'leg-22', name: 'David Munyua', sport: 'Darts', county: 'Kenya', years: '2020–Present', bio: 'Trailblazing Kenyan darts player who broke barriers on the PDC World Championship stage.', awards: ['PDC World Championship Trailblazer'], highlights: 'Proved Kenyan sporting talent thrives across global disciplines beyond track and field.', photo: './assets/hero/david-munyua-800.webp' },
+      { id: 'leg-23', name: 'Kevin Kiarie', sport: 'Roller Sports', county: 'Kenya', years: '2021–Present', bio: 'International inline speed skating medalist flying the Kenyan flag on the continental and global podium.', awards: ['Continental & Global Speed Skating Medalist'], highlights: 'Flagbearer for emerging roller sports and youth speed skating in Kenya.', photo: './assets/hero/kevin-kiarie-800.webp' },
+      { id: 'leg-24', name: 'Harambee Starlets', sport: 'Football', county: 'National Team', years: '1990s–Present', bio: 'Kenya\'s women\'s national football team, driving the growth of county and FKF Women Premier League pathways nationwide.', awards: ['CECAFA Women\'s Championship Champions'], highlights: 'Flagship squad inspiring girls\' football academies across all 47 counties.', photo: './assets/hero/harambee-starlets-800.webp' },
+      { id: 'leg-25', name: 'Rising Lionesses (Dakar 2026)', sport: 'Rugby', county: 'National Team', years: '2026', bio: 'Kenya\'s Youth Olympic women\'s rugby sevens squad who defeated Australia 17–12 to win historic gold at the Dakar 2026 Youth Olympic Games.', awards: ['Dakar 2026 Youth Olympic Gold Medalists'], highlights: 'First-ever Youth Olympic team gold medal for Kenya.', photo: './assets/hero/rising-lionesses-dakar-800.webp' },
+      { id: 'leg-26', name: 'Kenya Shujaa Sevens', sport: 'Rugby', county: 'National Team', years: '1990s–Present', bio: 'World-renowned Kenya men\'s national rugby sevens team competing on the HSBC World Rugby Sevens Series.', awards: ['Singapore Sevens Champions (2016)', 'Africa Men\'s Sevens Champions'], highlights: 'Global ambassadors of Kenyan rugby speed, flair, and resilience.', photo: './assets/hero/kenya-rugby-shujaa-800.webp' },
+      { id: 'leg-27', name: 'Kenny Otieno', sport: 'Basketball', county: 'Nairobi / Diaspora', years: '2018–Present', bio: 'Kenyan guard showcasing Kenyan basketball talent on competitive continental and international stages.', awards: ['Kenyan Basketball Ambassador'], highlights: 'Inspiring KBF Premier League guards and youth court prospects.', photo: './assets/hero/kenya-basketball-otieno-800.webp' }
     ];
 
     const FACILITIES_SEED = [
@@ -380,7 +428,7 @@
       { id: 'ath-7', code: 'TSK-2026-0007', name: 'Aurelia Opondo', age: 24, ageCat: 'Senior', isMinor: false, county: 'Nairobi', sport: 'Field Hockey', position: 'Forward', club: 'Blazers Hockey Club', facility: 'City Park Hockey Stadium', facilitySlug: 'city-park-hockey', verified: true, views: 214, photo: 'https://cdn.standardmedia.co.ke/images/wysiwyg/images/5QxyevkM36QFkx5SRlj6G0Gf3EO8q6blxTaC9eCk.jpg', stats: 'KHU Premier League Leaders | Kenya Women Squad', bio: 'Clinical circle attacker for KHU Women Premier League leaders Blazers Hockey Club and the Kenya National Women’s Team.', achievements: ['Kenya National Women’s Hockey Squad (AFCON)', 'KHU Women Premier League Title Contender'] },
       { id: 'ath-8', code: 'TSK-2026-0008', name: 'Rakep Patel', age: 37, ageCat: 'Senior', isMinor: false, county: 'Nairobi', sport: 'Cricket', position: 'Wicketkeeper-Batsman', club: 'Nairobi Gymkhana', facility: 'Nairobi Gymkhana', facilitySlug: 'nairobi-gymkhana', verified: true, views: 295, photo: 'https://upload.wikimedia.org/wikipedia/commons/b/b1/2023_African_Games_01_cricket_162_%28cropped%29.jpg', stats: '82 T20Is (1,624 Runs, HS 120) | 39 ODIs', bio: 'Veteran Kenyan international wicketkeeper-batsman and Nairobi Gymkhana product representing Kenya since 2008.', achievements: ['Former Kenya National Team Captain', 'T20I Century (120) & 30.07 T20I Avg'] },
       { id: 'ath-9', code: 'TSK-2026-0009', name: 'Beatrice Chebet', age: 26, ageCat: 'Senior', isMinor: false, county: 'Kericho', sport: 'Athletics', position: '5000m / 10,000m', club: 'Kericho Athletics Club', facility: 'Kericho Green Stadium', facilitySlug: 'kericho-green', verified: true, views: 1180, photo: 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Beatrice_Chebet_5000m_women_final_2_Oregon_2022_%28cropped%29.jpg', stats: '2024 Olympic 5000m & 10,000m Double Gold', bio: 'Londiani, Kericho County distance superstar who swept both the 5000m and 10,000m Olympic gold medals in Paris 2024.', achievements: ['2x Olympic Gold Medalist (5000m & 10,000m)', '10,000m World Record Holder'] },
-      { id: 'ath-10', code: 'TSK-2026-0010', name: 'Ferdinand Omanyala', age: 30, ageCat: 'Senior', isMinor: false, county: 'Vihiga', sport: 'Athletics', position: '100m / 200m Sprinter', club: 'National Police Service', facility: 'Nyayo National Stadium', facilitySlug: 'nyayo', verified: true, views: 1090, photo: 'data:image/webp;base64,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', stats: '100m African Record: 9.77s | Commonwealth Gold', bio: 'Africa’s fastest man (9.77s) and Commonwealth 100m champion competing regularly at Nyayo National Stadium and Kip Keino Classic.', achievements: ['100m African Record Holder (9.77s)', 'Commonwealth Games 100m Gold'] },
+      { id: 'ath-10', code: 'TSK-2026-0010', name: 'Ferdinand Omanyala', age: 30, ageCat: 'Senior', isMinor: false, county: 'Vihiga', sport: 'Athletics', position: '100m / 200m Sprinter', club: 'National Police Service', facility: 'Nyayo National Stadium', facilitySlug: 'nyayo', verified: true, views: 1090, photo: './assets/hero/ferdinand-omanyala-800.webp', stats: '100m African Record: 9.77s | Commonwealth Gold', bio: 'Africa’s fastest man (9.77s) and Commonwealth 100m champion competing regularly at Nyayo National Stadium and Kip Keino Classic.', achievements: ['100m African Record Holder (9.77s)', 'Commonwealth Games 100m Gold'] },
       { id: 'ath-11', code: 'TSK-2026-0011', name: 'Austine Odhiambo', age: 25, ageCat: 'Senior', isMinor: false, county: 'Siaya', sport: 'Football', position: 'Attacking Midfielder', club: 'Harambee Stars (ex-Gor Mahia)', facility: 'Moi International Sports Centre, Kasarani', facilitySlug: 'kasarani', verified: true, views: 612, photo: 'https://cdn.standardmedia.co.ke/images/wysiwyg/images/mfiiqloX6oM0dsrTW6wpVOWoTrpCTyMkEvH4ZzgU.jpg', stats: '2023–24 FKF PL MVP | 12 Caps, 3 Goals (Kenya)', bio: 'Creative left-footed playmaker from Siaya named 2023–24 FKF Premier League MVP with Gor Mahia before starring for Harambee Stars.', achievements: ['2023–24 FKF Premier League MVP', 'CHAN & FIFA Series Scorer for Kenya'] },
       { id: 'ath-12', code: 'TSK-2026-0012', name: 'Sylvester Owino', age: 25, ageCat: 'Senior', isMinor: false, county: 'Nairobi', sport: 'Football', position: 'Center Back', club: 'Gor Mahia', facility: 'Moi International Sports Centre, Kasarani', facilitySlug: 'kasarani', verified: true, views: 344, photo: 'https://blog.ke.sportpesa.com/wp-content/uploads/2026/03/image-161.png', stats: 'Gor Mahia Starting CB | Harambee Stars Defender', bio: 'Commanding aerial center-back anchoring Gor Mahia’s backline in the 2026/27 FKF Premier League and Harambee Stars.', achievements: ['FKF Premier League Champion', 'Harambee Stars Senior Call-up'] },
       { id: 'ath-13', code: 'TSK-2026-0013', name: 'Samuel Asati', age: 26, ageCat: 'Senior', isMinor: false, county: 'Nairobi', sport: 'Rugby', position: 'Scrum-half', club: 'KCB Rugby', facility: 'Nyayo National Stadium', facilitySlug: 'nyayo', verified: true, views: 310, photo: 'https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/canvas/2025/03/29/6e43d5be-dea0-456c-86a7-0259944328a9_9ad78971.jpg?itok=haAGfni-&v=1743240408', stats: 'KCB Rugby & Kenya Sevens (Shujaa) Playmaker', bio: 'Sharp, tempo-setting scrum-half directing KCB Rugby in the 2026/27 Kenya Cup and representing Shujaa internationally.', achievements: ['2024 Paris Olympics Kenya 7s', 'KCB Rugby Kenya Cup Standout'] },
@@ -399,7 +447,7 @@
       { id: 'ath-26', code: 'TSK-2026-0026', name: 'Rooney Onyango', age: 25, ageCat: 'Senior', isMinor: false, county: 'Nairobi', sport: 'Football', position: 'Right Wing-Back / Winger', club: 'Gor Mahia', facility: 'Nyayo National Stadium', facilitySlug: 'nyayo', verified: true, views: 495, photo: 'https://i0.wp.com/blog.ke.sportpesa.com/wp-content/uploads/2026/03/HCOTxVwb0AAN93F.jpg?resize=640%2C457&ssl=1', imageSource: 'SportPesa Blog / FKF', imageSourceUrl: 'https://blog.ke.sportpesa.com/2026/03/03/harambee-stars-defender-rooney-onyango-obtains-injunction-on-provisional-suspension-by-adak/', imageLicense: 'Editorial Attribution', photoVerificationStatus: 'verified', stats: 'Harambee Stars Regular | Gor Mahia FC Wing-Back', bio: 'Pacey Harambee Stars and Gor Mahia wide player known for overlapping runs, crossing delivery, and set-piece threat.', achievements: ['FKF Premier League Champion with Gor Mahia', 'Harambee Stars Senior International'] },
       { id: 'ath-27', code: 'TSK-2026-0027', name: 'Mwanalima Adam Jereko', age: 29, ageCat: 'Senior', isMinor: false, county: 'Mombasa', sport: 'Football', position: 'Forward (Harambee Starlets Captain)', club: 'Kansas City Current / Ex-Thika Queens', facility: 'Mbaraki Sports Club', facilitySlug: 'mbaraki', verified: true, views: 612, photo: 'https://cdn3.mozzartsport.co.ke/upload/825x464/News/Image/2026_07/1783949309918_IMG_20260712_185432.jpg', imageSource: 'Mozzart Sport Kenya', imageSourceUrl: 'https://www.mozzartsport.co.ke/football/news/mwanalima-defends-inclusion-of-youngsters-in-harambee-starlets-wafcon-squad/67185', imageLicense: 'Editorial Attribution', photoVerificationStatus: 'verified', stats: 'Harambee Starlets Captain | NWSL & FKF WPL Star', bio: 'Harambee Starlets skipper from Mombasa leading Kenya’s women’s national football team and inspiring coastal girls’ football.', achievements: ['Harambee Starlets Captain', 'FKF Women Premier League Golden Boot'] },
       { id: 'ath-28', code: 'TSK-2026-0028', name: 'Mary Moraa', age: 26, ageCat: 'Senior', isMinor: false, county: 'Kisii', sport: 'Athletics', position: '800m / 400m', club: 'National Police Service', facility: 'Gusii Stadium', facilitySlug: 'gusii-stadium', verified: true, views: 980, photo: 'https://assets.aws.worldathletics.org/large/651df01f5b3ee361b137059f.jpg', imageSource: 'World Athletics', imageSourceUrl: 'https://worldathletics.org/news/feature/mary-moraa-kenya-kisii-800m-budapest', imageLicense: 'Official World Athletics Media', photoVerificationStatus: 'verified', stats: '2023 World 800m Champion | 2024 Olympic Bronze', bio: 'World champion 800m runner from Kisii County celebrated for her electric finishing kick and signature victory dance.', achievements: ['World Athletics 800m Gold (2023)', 'Paris 2024 Olympic 800m Bronze Medalist'] },
-      { id: 'ath-29', code: 'TSK-2026-0029', name: 'Emmanuel Wanyonyi', age: 22, ageCat: 'Senior', isMinor: false, county: 'Bungoma', sport: 'Athletics', position: '800m', club: 'Athletics Kenya', facility: 'Kipchoge Keino Stadium', facilitySlug: 'kipchoge-keino', verified: true, views: 1120, photo: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Emmanuel_Wanyonyi_wins_the_800_meter_race_at_the_2026_Wanda_Diamond_League%E2%80%99s_Weltklasse_Z%C3%BCrich_athletics_competition_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', imageSource: 'Wikimedia Commons', imageSourceUrl: 'https://en.wikipedia.org/wiki/Emmanuel_Wanyonyi', imageLicense: 'CC BY-SA 4.0', photoVerificationStatus: 'verified', stats: '2024 Olympic 800m Champion | 1:41.11 PB', bio: 'Reigning Olympic 800m gold medalist and Diamond League champion continuing Kenya’s golden middle-distance tradition.', achievements: ['2024 Paris Olympic 800m Gold Medalist', '2026 Weltklasse Zürich Diamond League Winner'] },
+      { id: 'ath-29', code: 'TSK-2026-0029', name: 'Emmanuel Wanyonyi', age: 22, ageCat: 'Senior', isMinor: false, county: 'Bungoma', sport: 'Athletics', position: '800m', club: 'Athletics Kenya', facility: 'Kipchoge Keino Stadium', facilitySlug: 'kipchoge-keino', verified: true, views: 1120, photo: './assets/hero/emmanuel-wanyonyi-800.webp', imageSource: 'Wikimedia Commons', imageSourceUrl: 'https://en.wikipedia.org/wiki/Emmanuel_Wanyonyi', imageLicense: 'CC BY-SA 4.0', photoVerificationStatus: 'verified', stats: '2024 Olympic 800m Champion | 1:41.11 PB', bio: 'Reigning Olympic 800m gold medalist and Diamond League champion continuing Kenya’s golden middle-distance tradition.', achievements: ['2024 Paris Olympic 800m Gold Medalist', '2026 Weltklasse Zürich Diamond League Winner'] },
       { id: 'ath-30', code: 'TSK-2026-0030', name: 'Agnes Jebet Ngetich', age: 25, ageCat: 'Senior', isMinor: false, county: 'Elgeyo-Marakwet', sport: 'Athletics', position: '10km / Half Marathon / Track', club: 'Global Sports Communication (Iten)', facility: 'Kamariny Stadium, Iten', facilitySlug: 'kamariny', verified: true, views: 890, photo: 'https://www.aljazeera.com/wp-content/uploads/2026/09/reuters_6aafb6a5-1789900453.jpg?resize=770%2C513&quality=80', imageSource: 'Al Jazeera / Reuters', imageSourceUrl: 'https://www.aljazeera.com/sports/2026/9/20/kenyas-ngetich-breaks-women-only-half-marathon-world-record-by-a-second', imageLicense: 'Editorial Attribution', photoVerificationStatus: 'verified', stats: '10km Road WR (28:46) | 2026 Half Marathon WR', bio: 'World record-breaking Kenyan road and cross-country star who also conquered Valencia on her marathon debut in December 2026.', achievements: ['Women’s 10km Road World Record Holder', '2026 Valencia Marathon Winner'] },
       { id: 'ath-31', code: 'TSK-2026-0031', name: 'Sharon Chepchumba', age: 28, ageCat: 'Senior', isMinor: false, county: 'Uasin Gishu', sport: 'Volleyball', position: 'Opposite Hitter', club: 'Malkia Strikers / KCB Women', facility: 'Moi International Sports Centre, Kasarani', facilitySlug: 'kasarani', verified: true, views: 445, photo: 'https://publish.eastleighvoice.co.ke/mugera_lock/uploads/2026/11/eastleighvoice-co-ke-2026-november-20-173229.webp', imageSource: 'Eastleigh Voice', imageSourceUrl: 'https://eastleighvoice.co.ke/sports/426206/malaika-striker-sharon-chumba-chepchumba-joins-albanian-club-dinamo-volleyball', imageLicense: 'Editorial Attribution', photoVerificationStatus: 'verified', stats: 'Malkia Strikers Opposite | CAVB African Champion', bio: 'Powerhouse Malkia Strikers opposite hitter known for thunderous spikes and leadership in international volleyball.', achievements: ['2023 CAVB African Nations Champion', '2024 Paris Olympics Malkia Strikers'] },
       { id: 'ath-32', code: 'TSK-2026-0032', name: 'Mercy Moim', age: 37, ageCat: 'Senior', isMinor: false, county: 'Bungoma', sport: 'Volleyball', position: 'Outside Hitter (Captain)', club: 'KCB Women', facility: 'Moi International Sports Centre, Kasarani', facilitySlug: 'kasarani', verified: true, views: 530, photo: 'https://www.sjak.co.ke/wp-content/uploads/2023/07/Mercy-Moim-3-scaled.jpg', imageSource: 'Sports Journalists Association of Kenya (SJAK)', imageSourceUrl: 'https://www.sjak.co.ke/2023/07/26/kcbs-moim-to-lead-the-national-team-in-the-womens-volleyball-challenger-cup-in-france/', imageLicense: 'Editorial Attribution', photoVerificationStatus: 'verified', stats: 'Long-Serving Malkia Strikers Captain | KCB Women', bio: 'Decorated Kenyan volleyball icon and multi-time African Club Champion anchoring KCB Women and mentoring young hitters.', achievements: ['Multi-Time CAVB African Nations Champion', 'CAVB African Club Champion with KCB Women'] },
@@ -820,7 +868,7 @@
         const session = sessionRes && sessionRes.session;
 
         // Fetch public/authorised athletes from Supabase
-        const { data: dbAthletes } = await sb.from('athletes').select('*').order('created_at', { ascending: false });
+        const { data: dbAthletes } = await sb.from('athletes_public_directory').select('*').order('created_at', { ascending: false });
         if (Array.isArray(dbAthletes) && dbAthletes.length) {
           const existingIds = new Set(state.athletes.map(a => a.id));
           dbAthletes.forEach(row => {
@@ -1205,9 +1253,6 @@
       const ts = new Date().toISOString().slice(0, 16).replace('T', ' ');
       state.auditLogs.unshift({ id: 'aud-' + Date.now(), actor, action, timestamp: ts });
       saveStore('tsk_audit_v1', state.auditLogs);
-      if (sb && state.currentUser && state.currentUser.id) {
-        await sb.rpc('write_audit_log', { p_action: action, p_target_type: targetType, p_target_id: targetId });
-      }
     }
 
     function getActiveScout() {
@@ -1550,9 +1595,6 @@
         renderOpportunitiesPage(root);
       } else if (route.startsWith('/opportunities/')) {
         renderOpportunityDetailPage(root, route.split('/opportunities/')[1]);
-      } else if (route === '/admin') {
-        go('/');
-        return;
       } else if (route === '/register') {
         renderRegisterPage(root);
       } else if (route === '/privacy') {
@@ -1702,16 +1744,10 @@
     };
 
     const HERO_SLIDES = [
-      { title: "Discover Kenya's Next Champion", subtitle: 'Connecting verified athletes across all 47 counties with national & international scouts, academies, and federations.', ctaText: 'Register as an Athlete', ctaLink: '#/register', img: HERO_IMAGES[0], srcset: './assets/hero/faith-kipyegon-800.webp 800w, ./assets/hero/faith-kipyegon.webp 1920w, ./assets/hero/faith-kipyegon-2560.webp 2560w', fallback: HERO_FALLBACK_URLS[0], pos: 'center 22%', athlete: 'Faith Kipyegon', sport: 'Athletics · 1500m & 5000m', credit: 'Photo: Filip Bossuyt · CC BY 2.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:WKBO4459_5000m_W_final_Kipyegon_Hassan_(53173294929).jpg' },
-      { title: 'Kenya Shujaa — Sevens Excellence', subtitle: 'Home to the world-renowned Kenya Sevens and Kenya Lionesses, connecting school & club rugby talent nationwide.', ctaText: 'Explore Rugby', ctaLink: '#/sports/rugby', img: HERO_IMAGES[1], srcset: './assets/hero/kenya-rugby-shujaa-800.webp 800w, ./assets/hero/kenya-rugby-shujaa.webp 1920w', fallback: HERO_FALLBACK_URLS[1], pos: 'center 25%', athlete: 'Kenya Shujaa Sevens', sport: "Rugby · Men's Sevens", credit: 'Kenya Shujaa · HSBC SVNS', sourceUrl: '#/sports/rugby' },
       { title: 'From Grassroots Pitches to Global Stages', subtitle: 'Empowering Kenyan footballers and team-sport stars to connect with FKF Premier League clubs and international scouts.', ctaText: 'Explore Football', ctaLink: '#/sports/football', img: HERO_IMAGES[2], srcset: './assets/hero/victor-wanyama-800.webp 800w, ./assets/hero/victor-wanyama.webp 1920w, ./assets/hero/victor-wanyama-2560.webp 2560w', fallback: HERO_FALLBACK_URLS[2], pos: 'center 22%', athlete: 'Victor Wanyama', sport: 'Football · Midfielder', credit: 'Photo: @cfcunofficial · CC BY-SA 2.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chelsea_4_Spurs_2_(34085017831).jpg' },
-      { title: 'Honoring Excellence & Breaking Records', subtitle: 'Inspiring the next generation of Kenyan track & middle-distance champions from Rift Valley to the world.', ctaText: 'Explore Athletics', ctaLink: '#/sports/athletics', img: HERO_IMAGES[3], srcset: './assets/hero/david-rudisha-800.webp 800w, ./assets/hero/david-rudisha.webp 1920w, ./assets/hero/david-rudisha-2272.webp 2272w', fallback: HERO_FALLBACK_URLS[3], pos: 'center 35%', athlete: 'David Rudisha', sport: 'Athletics · 800m World Record', credit: 'Photo: SNappa2006 · CC BY 2.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:David_Rudisha_London_2011.jpg' },
-      { title: 'Kenyan Basketball on the Rise', subtitle: 'Spotlighting Kenyan guards, forwards, and KBF Premier League prospects ready for continental and global courts.', ctaText: 'Explore Basketball', ctaLink: '#/sports/basketball', img: HERO_IMAGES[4], srcset: './assets/hero/kenya-basketball-otieno-800.webp 800w, ./assets/hero/kenya-basketball-otieno.webp 1920w, ./assets/hero/kenya-basketball-otieno-2560.webp 2560w', fallback: HERO_FALLBACK_URLS[4], pos: 'center 20%', athlete: 'Kenny Otieno', sport: 'Basketball · Guard', credit: 'Photo: Wuzzy69 · CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kenny_Otieno_2.jpg' },
       { title: '47 Counties. Unlimited Potential.', subtitle: 'From Kilifi coastal pitches to Eldoret high-altitude tracks and Kisumu grounds — every county has a pathway.', ctaText: 'Explore Counties', ctaLink: '#/counties', img: HERO_IMAGES[5], srcset: './assets/hero/kenya-football-action-800.webp 800w, ./assets/hero/kenya-football-action.webp 1920w, ./assets/hero/kenya-football-action-2560.webp 2560w', fallback: HERO_FALLBACK_URLS[5], pos: 'center 30%', athlete: 'Kilifi County Football', sport: 'Football · Grassroots', credit: 'Photo: Mutuma Kenneth · CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ladies_football_in_Kilifi_county_Kenya_(5).jpg' },
-      { title: 'Championing Women in Kenyan Sport', subtitle: 'Celebrating two-time Olympic marathon silver medalist and two-time World Champion Catherine Ndereba.', ctaText: 'Browse Athletes', ctaLink: '#/athletes', img: HERO_IMAGES[6], srcset: './assets/hero/catherine-ndereba-800.webp 800w, ./assets/hero/catherine-ndereba.webp 1920w', fallback: HERO_FALLBACK_URLS[6], pos: 'center 18%', athlete: 'Catherine Ndereba', sport: 'Athletics · Marathon Legend', credit: 'Archival Collection · Kenya Athletics', sourceUrl: '#/athletes' },
-      { title: 'Built on a Legacy of Kenyan Legends', subtitle: 'Honoring marathon world record holder Kelvin Kiptum (2:00:35) and inspiring Kenya\'s next generation.', ctaText: 'Explore Athletics', ctaLink: '#/sports/athletics', img: HERO_IMAGES[7], srcset: './assets/hero/kelvin-kiptum-800.webp 800w, ./assets/hero/kelvin-kiptum.webp 1920w', fallback: HERO_FALLBACK_URLS[7], pos: 'center 18%', athlete: 'Kelvin Kiptum', sport: 'Athletics · Marathon World Record', credit: 'Archival Collection · Kenya Athletics', sourceUrl: '#/athletes' },
-      { title: 'Breaking Barriers on the World Stage', subtitle: 'Celebrating Kenyan darts trailblazer David Munyua on the PDC World Championship stage — proof that Kenyan talent thrives everywhere.', ctaText: 'Discover Athletes', ctaLink: '#/athletes', img: HERO_IMAGES[8], srcset: './assets/hero/david-munyua-800.webp 800w, ./assets/hero/david-munyua.webp 1920w', fallback: HERO_FALLBACK_URLS[8], pos: 'center 18%', athlete: 'David Munyua', sport: 'Darts · PDC World Championship', credit: 'PDC World Darts Championship', sourceUrl: '#/athletes' },
-      { title: 'Kenya Shines in World Skate', subtitle: 'Spotlighting international inline speed skating medalist Kevin Kiarie flying the Kenyan flag on the continental and global podium.', ctaText: 'Explore Sports', ctaLink: '#/sports', img: HERO_IMAGES[9], srcset: './assets/hero/kevin-kiarie-800.webp 800w, ./assets/hero/kevin-kiarie.webp 1920w', fallback: HERO_FALLBACK_URLS[9], pos: 'center 15%', athlete: 'Kevin Kiarie', sport: 'Inline Speed Skating · World Skate', credit: 'World Skate · Team Kenya', sourceUrl: '#/sports' }
+      { title: 'Honoring Excellence & Breaking Records', subtitle: 'Inspiring the next generation of Kenyan track & middle-distance champions from Rift Valley to the world.', ctaText: 'Explore Athletics', ctaLink: '#/sports/athletics', img: HERO_IMAGES[3], srcset: './assets/hero/david-rudisha-800.webp 800w, ./assets/hero/david-rudisha.webp 1920w, ./assets/hero/david-rudisha-2272.webp 2272w', fallback: HERO_FALLBACK_URLS[3], pos: 'center 35%', athlete: 'David Rudisha', sport: 'Athletics · 800m World Record', credit: 'Photo: SNappa2006 · CC BY 2.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:David_Rudisha_London_2011.jpg' },
+      { title: "Discover Kenya's Next Champion", subtitle: 'Connecting verified athletes across all 47 counties with national & international scouts, academies, and federations.', ctaText: 'Register as an Athlete', ctaLink: '#/register', img: HERO_IMAGES[0], srcset: './assets/hero/faith-kipyegon-800.webp 800w, ./assets/hero/faith-kipyegon.webp 1920w, ./assets/hero/faith-kipyegon-2560.webp 2560w', fallback: HERO_FALLBACK_URLS[0], pos: 'center 22%', athlete: 'Faith Kipyegon', sport: 'Athletics · 1500m & 5000m', credit: 'Photo: Filip Bossuyt · CC BY 2.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:WKBO4459_5000m_W_final_Kipyegon_Hassan_(53173294929).jpg' }
     ];
 
     const VERIFIED_16_9_GALLERY = [
@@ -2897,16 +2933,16 @@
           </div>
         </section>
 
-        <!-- Sporting Partners Supporting Local Sports -->
+        <!-- Corporate Supporters of Kenyan Sports -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
           <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm">
             <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-kenya-green">Ecosystem Recognition</span>
-                <h2 class="text-2xl font-extrabold text-navy-900 mt-0.5">Sporting Partners Supporting Local Sports</h2>
-                <p class="text-xs sm:text-sm text-gray-600 mt-1">Recognizing sponsors, kit manufacturers, analytics providers, and corporate patrons powering Kenyan leagues and grassroots talent.</p>
+                <span class="text-xs font-bold uppercase tracking-widest text-kenya-green">Independent Directory</span>
+                <h2 class="text-2xl font-extrabold text-navy-900 mt-0.5">Corporate Supporters of Kenyan Sports</h2>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1">Highlighting sponsors, kit manufacturers, analytics providers, and CSR initiatives supporting Kenyan leagues and grassroots talent.</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-navy-900 text-xs font-bold border border-gray-200">${SPORTING_PARTNERS.length} Recognized Partners</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-navy-900 text-xs font-bold border border-gray-200">${SPORTING_PARTNERS.length} Featured Supporters</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               ${SPORTING_PARTNERS.map(p => {
@@ -2930,6 +2966,9 @@
                 </a>`;
               }).join('')}
             </div>
+            <p class="mt-5 pt-4 border-t border-gray-100 text-[11px] text-gray-500 leading-relaxed">
+              Disclaimer: Talent Scout Kenya is an independent sports directory. All company, brand, and program names belong to their respective owners; listing them here is for informational purposes only and does not imply official affiliation, sponsorship, or endorsement.
+            </p>
           </div>
         </section>
       `;
@@ -4343,7 +4382,7 @@
                 <div style="font-size:11px;font-weight:700;color:#006633">${f.county} &bull; ${f.category}</div>
                 <div style="font-weight:800;font-size:14px;margin:2px 0">${f.name}</div>
                 <div style="font-size:11px;color:#475569;margin-bottom:8px">${f.sports.join(', ')} &bull; ${f.status}</div>
-                <button type="button" onclick="go('/facilities/${f.slug}')" style="background:#0A1628;color:#fff;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;border:none;cursor:pointer">View Full Profile &rarr;</button>
+                <button type="button" onclick="go('/facilities/${f.slug}')" style="background:#0C100D;color:#fff;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;border:none;cursor:pointer">View Full Profile &rarr;</button>
               </div>
             `);
           });
@@ -4630,19 +4669,40 @@
                 </div>
               </div>
 
+              ${canSendScoutingInvitation() ? `
               <div class="bg-slate-50 rounded-2xl border border-gray-200 p-5 h-fit space-y-4">
                 <h3 class="font-extrabold text-navy-900 text-sm">Send Protected Scouting Invitation</h3>
                 <p class="text-xs text-gray-600">Private contact information is protected under the Kenya Data Protection Act, 2019.${a.isMinor ? ' Guardian consent is verified for this U18 athlete.' : ''}</p>
                 <textarea id="inviteMsgPage" rows="3" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs bg-white" placeholder="Invite ${a.name} to trials, academy assessment, or club evaluation..."></textarea>
                 <button type="button" onclick="sendInvitationFromPage('${a.id}', '${a.name.replace(/'/g, '')}')" class="w-full py-2.5 rounded-xl bg-kenya-green hover:bg-emerald-700 text-white text-xs font-bold">Send Scouting Invitation</button>
-              </div>
+              </div>` : `
+              <div class="bg-slate-50 rounded-2xl border border-gray-200 p-5 h-fit space-y-2.5">
+                <h3 class="font-extrabold text-navy-900 text-sm">Protected Contact</h3>
+                <p class="text-xs text-gray-600 leading-relaxed">Private contact information is protected under the Kenya Data Protection Act, 2019.${a.isMinor ? ' Guardian consent is verified for this U18 athlete.' : ''}</p>
+                <p class="text-[11px] font-semibold text-gray-500">Scouting invitations can only be sent by verified scouts or administrators.</p>
+              </div>` }
             </div>
           </div>
         </section>
       `;
     }
 
+    function canSendScoutingInvitation() {
+      if (!state.currentUser) return false;
+      const role = getCurrentRole();
+      if (role === 'Administrator') return true;
+      if (role === 'Scout') {
+        const st = String(state.currentUser.status || '').toLowerCase();
+        return st === 'verified';
+      }
+      return false;
+    }
+
     function sendInvitationFromPage(athleteId, athleteName) {
+      if (!canSendScoutingInvitation()) {
+        showToast('Only verified scouts or administrators can send scouting invitations.');
+        return;
+      }
       const msg = document.getElementById('inviteMsgPage')?.value.trim() || 'Official invitation to attend upcoming scouting trials.';
       state.invitations.unshift({ athleteId, athleteName, message: msg, status: 'Sent (Protected Channel)' });
       showToast(`Scouting invitation sent to ${athleteName}!`);
@@ -4659,10 +4719,13 @@
             ${sportObj ? `<a href="#/sports/${sportObj.slug}" class="hover:underline">${l.sport} Legends</a>` : ''}
           </div>
           <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <div class="bg-navy-900 text-white p-6 sm:p-8">
-              <span class="text-xs font-bold text-kenya-gold uppercase tracking-widest">${l.sport} Legend &bull; Active ${l.years}</span>
-              <h1 class="text-3xl sm:text-4xl font-black mt-1">${l.name}</h1>
-              <p class="text-sm text-gray-300 mt-1">County / Association: ${l.county}</p>
+            <div class="bg-navy-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
+              ${l.photo ? `<img src="${l.photo}" alt="${l.name}" class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl object-cover object-top border-2 border-white/15 shadow-lg shrink-0 bg-navy-800" loading="lazy" />` : ''}
+              <div>
+                <span class="text-xs font-bold text-kenya-gold uppercase tracking-widest">${l.sport} Legend &bull; Active ${l.years}</span>
+                <h1 class="text-3xl sm:text-4xl font-black mt-1">${l.name}</h1>
+                <p class="text-sm text-gray-300 mt-1">County / Association: ${l.county}</p>
+              </div>
             </div>
             <div class="p-6 sm:p-8 space-y-6">
               <div>
@@ -5413,8 +5476,7 @@
                     experience_years: Number(document.getElementById('regExp').value || 1),
                     bio: document.getElementById('regBio').value.trim(),
                     scouting_areas: document.getElementById('regAreas').value.trim() || county,
-                    qualifications: document.getElementById('regQual').value.trim(),
-                    email_verified: true
+                    qualifications: document.getElementById('regQual').value.trim()
                   });
                 }
                 await syncSupabaseData();
@@ -5539,261 +5601,7 @@
       `;
     }
 
-    // =========================================================================
-    // 8. ADMINISTRATION DASHBOARD (/admin)
-    // =========================================================================
-    
-    window.runPhotoLinkHealthCheck = () => {
-      const report = document.getElementById('photoHealthReport');
-      if (!report) return;
-      report.classList.remove('hidden');
-      const seen = new Map();
-      const dups = [];
-      const toCheck = state.athletes.filter(a => a.photo);
-      toCheck.forEach(a => {
-        if (seen.has(a.photo)) dups.push(a.name + ' & ' + seen.get(a.photo));
-        else seen.set(a.photo, a.name);
-      });
-      report.innerHTML = 'Checking ' + toCheck.length + ' athlete photo URLs... (Duplicates found: ' + dups.length + ')';
-      let done = 0;
-      const broken = [];
-      toCheck.forEach(a => {
-        const img = new Image();
-        img.onload = () => { done++; if (done === toCheck.length) finish(); };
-        img.onerror = () => { broken.push(a.name); done++; if (done === toCheck.length) finish(); };
-        img.src = a.photo;
-      });
-      function finish() {
-        report.innerHTML = '<strong>Health Check Complete:</strong> ' + toCheck.length + ' URLs checked &bull; <span class="text-kenya-green font-bold">' + (toCheck.length - broken.length) + ' reachable</span> &bull; <span class="text-kenya-red font-bold">' + broken.length + ' unreachable</span> &bull; Duplicates: ' + dups.length + (broken.length ? ' (' + broken.join(', ') + ')' : '');
-      }
-    };
-
-    function renderAdminDashboard(root) {
-      if (!canAccess(['Administrator'])) {
-        renderRoleGate(
-          root,
-          ['Administrator'],
-          'Administration Dashboard',
-          'Facility approvals, user verifications, and platform analytics are restricted strictly to Platform Administrators.'
-        );
-        return;
-      }
-      root.innerHTML = `
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-kenya-red">Super Admin &amp; Verification Control</span>
-              <h1 class="text-3xl font-black text-navy-900 mt-1">Administration Dashboard</h1>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="openSubmissionModal()" class="px-4 py-2 rounded-xl bg-kenya-green text-white text-xs font-bold">+ Add Verified Facility</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm"><div class="text-xs text-gray-500">Total Athletes</div><div class="text-3xl font-black text-navy-900 mt-1">${state.athletes.length}</div></div>
-            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm"><div class="text-xs text-gray-500">Verified Facilities</div><div class="text-3xl font-black text-kenya-green mt-1">${state.facilities.length}</div></div>
-            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm"><div class="text-xs text-gray-500">Pending Facility Submissions</div><div class="text-3xl font-black text-amber-600 mt-1">${state.facilitySubmissions.filter(s=>s.status==='Pending').length}</div></div>
-            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm"><div class="text-xs text-gray-500">Pending Scout/Coach Verifications</div><div class="text-3xl font-black text-kenya-red mt-1">${state.pendingVerifications.filter(v=>v.status==='Pending').length}</div></div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
-              <h3 class="font-bold text-navy-900 text-sm mb-3">Athletes by Sport</h3>
-              <div class="relative h-64"><canvas id="chartSports"></canvas></div>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
-              <h3 class="font-bold text-navy-900 text-sm mb-3">Facilities by Category</h3>
-              <div class="relative h-64"><canvas id="chartFacilities"></canvas></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
-              <h3 class="font-bold text-navy-900 mb-3">Community Facility Submissions Queue</h3>
-              <div class="space-y-3">
-                ${state.facilitySubmissions.map(sub => `
-                  <div class="p-3 rounded-xl bg-slate-50 border border-gray-200 flex items-center justify-between gap-3">
-                    <div>
-                      <div class="font-bold text-sm text-navy-900">${sub.proposedName}</div>
-                      <div class="text-xs text-gray-500">${sub.county} &bull; ${sub.type} &bull; By ${sub.submitter}</div>
-                    </div>
-                    ${sub.status === 'Pending' ? `
-                      <div class="flex gap-1.5">
-                        <button type="button" onclick="approveFacilitySubmission('${sub.id}')" class="px-2.5 py-1 rounded bg-kenya-green text-white text-xs font-bold">Approve</button>
-                        <button type="button" onclick="rejectFacilitySubmission('${sub.id}')" class="px-2.5 py-1 rounded bg-rose-600 text-white text-xs font-bold">Reject</button>
-                      </div>` : statusBadge(sub.status)}
-                  </div>`).join('')}
-              </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
-              <h3 class="font-bold text-navy-900 mb-3">Scout &amp; Coach Verification Requests</h3>
-              <div class="space-y-3">
-                ${state.pendingVerifications.map(v => `
-                  <div class="p-3 rounded-xl bg-slate-50 border border-gray-200 flex items-center justify-between gap-3">
-                    <div>
-                      <div class="font-bold text-sm text-navy-900">${v.name}</div>
-                      <div class="text-xs text-gray-500">${v.entityType} &bull; ${v.county} County</div>
-                    </div>
-                    ${v.status === 'Pending' ? `
-                      <button type="button" onclick="approveRoleVerification('${v.id}')" class="px-3 py-1 rounded bg-navy-900 text-white text-xs font-bold">Verify</button>` : statusBadge(v.status)}
-                  </div>`).join('')}
-              </div>
-            </div>
-          </div>
-
-          <!-- Multi-Scout Applications & Account Management -->
-          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 mt-6">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-              <div>
-                <h3 class="font-extrabold text-navy-900 text-lg">Registered Scouts &amp; Applications (${state.scouts.length})</h3>
-                <p class="text-xs text-gray-500">Approve pending scouts, suspend/reactivate accounts, and inspect scout profiles.</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <input value="${state.scoutMgmtSearch}" oninput="state.scoutMgmtSearch=this.value;render()" placeholder="Search scout or county..." class="px-3 py-1.5 rounded-xl border border-gray-300 text-xs bg-white" />
-                <select onchange="state.scoutMgmtFilter=this.value;render()" class="px-3 py-1.5 rounded-xl border border-gray-300 text-xs bg-white">
-                  ${['All', 'Pending Approval', 'Verified', 'Suspended', 'Rejected'].map(st => `<option value="${st}" ${state.scoutMgmtFilter===st?'selected':''}>${st}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-            <div class="space-y-3">
-              ${state.scouts.filter(sc => {
-                if (state.scoutMgmtFilter !== 'All' && sc.status !== state.scoutMgmtFilter) return false;
-                const q = state.scoutMgmtSearch.trim().toLowerCase();
-                if (q && !sc.fullName.toLowerCase().includes(q) && !sc.county.toLowerCase().includes(q) && !sc.sport.toLowerCase().includes(q)) return false;
-                return true;
-              }).map(sc => `
-                <div class="p-4 rounded-xl bg-slate-50 border border-gray-200 flex flex-wrap items-center justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
-                    ${sc.photo ? `<img src="${sc.photo}" class="w-10 h-10 rounded-full object-cover shrink-0" />` : `<div class="w-10 h-10 rounded-full bg-navy-900 text-white font-bold text-xs flex items-center justify-center shrink-0">${sc.fullName.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>`}
-                    <div class="min-w-0">
-                      <div class="font-bold text-sm text-navy-900 truncate">${sc.fullName} <span class="text-xs font-normal text-gray-500">&bull; ${sc.email}</span></div>
-                      <div class="text-xs text-gray-500 truncate">${sc.sport} &bull; ${sc.county} (${sc.scoutingAreas}) &bull; ${sc.experienceYears} yrs &bull; <strong>${sc.status}</strong></div>
-                    </div>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${sc.status !== 'Verified' ? `<button type="button" onclick="adminUpdateScoutStatus('${sc.id}', 'Verified')" class="px-3 py-1.5 rounded-lg bg-kenya-green text-white text-xs font-bold">Approve</button>` : ''}
-                    ${sc.status === 'Verified' ? `<button type="button" onclick="adminUpdateScoutStatus('${sc.id}', 'Suspended')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold">Suspend</button>` : ''}
-                    ${sc.status !== 'Rejected' ? `<button type="button" onclick="adminUpdateScoutStatus('${sc.id}', 'Rejected')" class="px-3 py-1.5 rounded-lg bg-kenya-red text-white text-xs font-bold">Reject</button>` : ''}
-                  </div>
-                </div>`).join('')}
-            </div>
-
-            <h4 class="font-bold text-navy-900 text-sm mt-6 mb-2">Administrative Audit Log</h4>
-            <div class="space-y-1.5 max-h-44 overflow-y-auto text-xs">
-              ${state.auditLogs.slice(0, 10).map(l => `
-                <div class="p-2 rounded-lg bg-slate-50 border border-gray-200 flex justify-between gap-2">
-                  <span><strong>${l.actor}:</strong> ${l.action}</span>
-                  <span class="text-gray-400 shrink-0">${l.timestamp}</span>
-                </div>`).join('')}
-            </div>
-          </div>
-
-          <!-- Automated Image Sourcing & Photo Verification Queue -->
-          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 mt-6">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-              <div>
-                <h3 class="font-extrabold text-navy-900 text-lg">Athlete Photo Sourcing &amp; Verification Queue</h3>
-                <p class="text-xs text-gray-500">Approve or reject athlete photos, inspect source attribution, and check for broken links or duplicates.</p>
-              </div>
-              <button type="button" onclick="runPhotoLinkHealthCheck()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-kenya-green transition">Run Broken Link &amp; Duplicate Check</button>
-            </div>
-            <div id="photoHealthReport" class="hidden mb-4 p-3 rounded-xl bg-slate-50 border border-gray-200 text-xs text-navy-900"></div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-y-auto pr-1">
-              ${state.athletes.map(a => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200 bg-slate-50/70">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    ${renderAthleteAvatar(a, 'w-10 h-10', 'rounded-lg')}
-                    <div class="min-w-0">
-                      <div class="font-bold text-xs text-navy-900 truncate">${a.name}</div>
-                      <div class="text-[11px] text-gray-500 truncate">${a.sport} &bull; ${a.imageSource || 'No photo'}</div>
-                      <span class="inline-block mt-0.5 text-[10px] font-bold uppercase ${a.photoVerificationStatus === 'verified' ? 'text-kenya-green' : a.photoVerificationStatus === 'rejected' ? 'text-kenya-red' : 'text-amber-600'}">${a.photoVerificationStatus || 'placeholder'}</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="setAthletePhotoStatus('${a.id}', 'verified')" class="px-2 py-1 rounded bg-emerald-100 text-kenya-green text-[10px] font-bold hover:bg-emerald-200">Approve</button>
-                    <button type="button" onclick="setAthletePhotoStatus('${a.id}', 'rejected')" class="px-2 py-1 rounded bg-red-100 text-kenya-red text-[10px] font-bold hover:bg-red-200">Reject</button>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </section>
-      `;
-
-      setTimeout(() => {
-        const c1 = document.getElementById('chartSports');
-        const c2 = document.getElementById('chartFacilities');
-        if (c1) {
-          state.charts.push(new Chart(c1, {
-            type: 'bar',
-            data: { labels: SPORTS.map(s => s.name), datasets: [{ label: 'Athletes', data: SPORTS.map(s => state.athletes.filter(a => a.sport === s.name).length), backgroundColor: '#006633', borderRadius: 6 }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-          }));
-        }
-        if (c2) {
-          const cats = ['Stadium', 'Community Ground', 'Training Centre'];
-          state.charts.push(new Chart(c2, {
-            type: 'doughnut',
-            data: { labels: cats, datasets: [{ data: cats.map(c => state.facilities.filter(f => f.category === c).length), backgroundColor: ['#0A1628', '#D4AF37', '#BB0000'] }] },
-            options: { responsive: true, maintainAspectRatio: false }
-          }));
-        }
-      }, 60);
-    }
-
-    function approveFacilitySubmission(id) {
-      const sub = state.facilitySubmissions.find(s => s.id === id);
-      if (!sub) return;
-      sub.status = 'Verified';
-      const c = COUNTIES.find(x => x.name === sub.county) || COUNTIES[46];
-      state.facilities.unshift({
-        id: 'fac-' + Date.now(), name: sub.proposedName, altName: sub.proposedName,
-        slug: sub.proposedName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        category: sub.type, county: sub.county, locality: sub.subCounty || c.hq,
-        lat: c.lat, lng: c.lng, ownership: 'Community / Public', status: 'Operational',
-        verification: 'Verified', capacity: 'Not confirmed', surface: 'Not confirmed',
-        sports: sub.sports.length ? sub.sports : ['Football'],
-        amenities: { track: 'Not confirmed', floodlights: 'Not confirmed', changingRooms: 'Not confirmed', parking: 'Not confirmed', accessibility: 'Not confirmed', firstAid: 'Not confirmed' },
-        description: `Community-submitted facility in ${sub.county} County verified by Administrator.`
-      });
-      showToast(`${sub.proposedName} approved and published to the National Directory!`);
-      render();
-    }
-
-    function rejectFacilitySubmission(id) {
-      const sub = state.facilitySubmissions.find(s => s.id === id);
-      if (sub) sub.status = 'Rejected';
-      showToast('Submission marked as rejected.', 'error');
-      render();
-    }
-
-    window.adminUpdateScoutStatus = async (scoutId, newStatus) => {
-      const sc = state.scouts.find(s => s.id === scoutId);
-      if (!sc) return;
-      if (sb && sc.isDbRecord) {
-        const { error } = await sb.rpc('admin_review_account', { p_target_profile_id: scoutId, p_new_status: mapUiStatusToDb(newStatus), p_reason: 'Admin dashboard review' });
-        if (error) {
-          showToast('Supabase update failed: ' + error.message, 'error');
-          return;
-        }
-      }
-      sc.status = newStatus;
-      sc.activityHistory = sc.activityHistory || [];
-      sc.activityHistory.unshift({ date: new Date().toISOString().slice(0, 10), action: `Account status updated to ${newStatus} by Administrator` });
-      saveStore('tsk_scouts_v1', state.scouts);
-      await recordAudit(state.currentUser ? state.currentUser.name : 'Administrator', `Set scout ${sc.fullName} status to ${newStatus}`, 'scout', scoutId);
-      showToast(`${sc.fullName} is now ${newStatus}.`);
-      render();
-    };
-
-    function approveRoleVerification(id) {
-      const v = state.pendingVerifications.find(x => x.id === id);
-      if (v) v.status = 'Verified';
-      showToast(`${v.name} verified.`);
-      render();
-    }
+    // Admin dashboard removed from public app (isolated in standalone admin.html)
 
     // =========================================================================
     // 9. MODALS (Facility Submission & Auth)
@@ -5844,7 +5652,6 @@
         });
         closeModal();
         showToast('Facility submitted to Administrator review queue!');
-        if (state.route === '/admin') render();
       });
     }
 
