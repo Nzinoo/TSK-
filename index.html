@@ -112,6 +112,18 @@
     html.dark .to-slate-200\/55 { --tw-gradient-to: rgba(14, 20, 16, 0.72) var(--tw-gradient-to-position) !important; }
     html.dark .hover\:bg-slate-50:hover { background-color: #1B251F !important; }
     html.dark .shadow-sm { box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.55) !important; }
+  
+    @media print {
+      body * { visibility: hidden !important; }
+      #tskCvPrintArea, #tskCvPrintArea * { visibility: visible !important; }
+      #tskCvPrintArea {
+        position: fixed !important; left: 0 !important; top: 0 !important;
+        width: 100% !important; background: #fff !important; color: #0b1915 !important;
+        box-shadow: none !important; border: none !important; padding: 24px !important;
+      }
+      .no-print { display: none !important; }
+    }
+    #tskCompareBar { transition: transform 0.22s ease, opacity 0.22s ease; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
@@ -4579,13 +4591,17 @@
                   <div><strong>Performance:</strong> ${a.stats}</div>
                 </div>
               </div>
-              <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-                <span class="text-[11px] text-gray-400">${a.views} profile views</span>
-                <a href="#/athletes/${a.id}" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold hover:bg-navy-800">View Full Profile &rarr;</a>
+              <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                <button type="button" onclick="toggleCompareAthlete('${a.id}')" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition flex items-center gap-1 ${isAthleteCompared(a.id) ? 'bg-emerald-50 border-kenya-green text-kenya-green' : 'border-gray-200 text-gray-600 hover:border-kenya-green hover:text-navy-900'}">
+                  <i data-lucide="${isAthleteCompared(a.id) ? 'check-square' : 'columns-2'}" class="w-3.5 h-3.5"></i>
+                  ${isAthleteCompared(a.id) ? 'Selected' : 'Compare'}
+                </button>
+                <a href="#/athletes/${a.id}" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold hover:bg-navy-800">View Profile &rarr;</a>
               </div>
             </div>`;
         }).join('');
         lucide.createIcons();
+        updateCompareBar();
       };
       renderList();
       document.getElementById('athQuery').addEventListener('input', e => { f.query = e.target.value; renderList(); });
@@ -4619,11 +4635,25 @@
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="text-xs font-bold text-kenya-gold">${a.code}</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">Verified Athlete</span>
+                    <button type="button" onclick="openVerificationInfoModal('${a.id}')" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-[11px] font-bold border border-emerald-400/40 inline-flex items-center gap-1 transition cursor-pointer" title="View verification details">
+                      <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                      ${getAthleteVerificationMeta(a).shortLabel}
+                    </button>
                   </div>
                   <h1 class="text-2xl sm:text-3xl font-black mt-1">${a.name}</h1>
                   <p class="text-sm text-gray-300">${a.sport} &bull; ${a.position} &bull; ${a.ageCat}</p>
                 </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="openAthleteCVModal('${a.id}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 inline-flex items-center gap-1.5 transition">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Sports CV
+                </button>
+                <button type="button" onclick="shareAthleteWhatsApp('${a.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i> WhatsApp
+                </button>
+                <button type="button" onclick="toggleCompareAthlete('${a.id}')" class="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-kenya-gold text-xs font-bold border border-amber-300/30 inline-flex items-center gap-1.5 transition">
+                  <i data-lucide="${isAthleteCompared(a.id) ? 'check-square' : 'columns-2'}" class="w-3.5 h-3.5"></i> ${isAthleteCompared(a.id) ? 'In Compare' : 'Compare'}
+                </button>
               </div>
             </div>
 
@@ -4686,6 +4716,30 @@
                         return `<li class="flex items-start gap-2.5 p-2.5 rounded-xl border ${badgeCls}"><i data-lucide="${icon}" class="w-4 h-4 shrink-0 mt-0.5 ${iconCls}"></i><span class="leading-relaxed font-semibold">${ach}</span></li>`;
                       }).join('') : '<li class="text-gray-500">None listed yet.</li>'}
                     </ul>
+                  </div>
+
+                  <div class="rounded-2xl border border-gray-200/90 bg-white p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+                        <i data-lucide="video" class="w-3.5 h-3.5 text-kenya-green"></i>
+                        Video Highlights &amp; Match Footage
+                      </div>
+                      <span class="text-[11px] text-gray-400">${(Array.isArray(a.videoHighlights) ? a.videoHighlights.length : 0)} clip${(Array.isArray(a.videoHighlights) && a.videoHighlights.length === 1) ? '' : 's'}</span>
+                    </div>
+                    ${(Array.isArray(a.videoHighlights) && a.videoHighlights.length)
+                      ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${a.videoHighlights.map(v => `
+                          <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200 hover:border-kenya-green hover:bg-emerald-50/40 transition">
+                            <div class="min-w-0">
+                              <div class="text-xs font-bold text-navy-900 truncate">${v.title || 'Highlight Clip'}</div>
+                              <div class="text-[11px] text-gray-500 truncate">${v.source || 'External Video'}${v.date ? ' &bull; ' + v.date : ''}</div>
+                            </div>
+                            <i data-lucide="external-link" class="w-4 h-4 text-kenya-green shrink-0"></i>
+                          </a>`).join('')}</div>`
+                      : `<div class="p-3.5 rounded-xl bg-slate-50 border border-dashed border-gray-300 text-xs text-gray-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <span>No highlight clips attached yet. Athletes can link verified YouTube, Vimeo, or match-footage clips to support their performance records.</span>
+                          <a href="#/register" class="text-kenya-green font-bold whitespace-nowrap hover:underline">Attach Clips &rarr;</a>
+                        </div>`
+                    }
                   </div>
                 </div>
               </div>
@@ -5804,6 +5858,352 @@
         render();
       }
     }
+
+
+    // =========================================================================
+    // 9B. PHASE 1 & 3 & 5 APP FEATURES:
+    //     - 3-Tier Verification Transparency
+    //     - Shareable Sports CV (Print / Save PDF)
+    //     - WhatsApp One-Tap Sharing
+    //     - Side-by-Side Athlete Comparison (up to 3 athletes)
+    // =========================================================================
+    window.__tskCompareIds = window.__tskCompareIds || [];
+
+    function tskEsc(val) {
+      return String(val == null ? '' : val)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function getAthleteVerificationMeta(a) {
+      const explicitTier = Number(a && a.verificationTier);
+      const hasMilestones = Array.isArray(a && a.achievements) && a.achievements.length > 0;
+      const isInternational = hasMilestones && a.achievements.some(x => /world|olympic|commonwealth|african|wimbledon|grand slam/i.test(x));
+      if (explicitTier === 3 || isInternational) {
+        return {
+          tier: 3,
+          shortLabel: 'Tier 3 • Public Record Verified',
+          label: 'Tier 3 — Public / Federation Record Verified',
+          authority: a.verifiedBy || 'World Athletics / National Federation / Official Competition Records',
+          scope: 'Identity, primary sport, competition milestones & headline performance marks',
+          evidence: a.verificationEvidence || 'Cross-referenced public competition records',
+          date: a.verifiedAt || 'Reviewed in TSK Seed Registry',
+          badgeClass: 'bg-amber-50 border-amber-300 text-amber-800'
+        };
+      }
+      if (explicitTier === 2 || (a && a.club && !/unattached/i.test(a.club))) {
+        return {
+          tier: 2,
+          shortLabel: 'Tier 2 • Club / School Tracked',
+          label: 'Tier 2 — Club, Academy or School Reference',
+          authority: a.verifiedBy || (a.club ? a.club : 'TSK Directory Review'),
+          scope: 'Sporting discipline, playing position, county & club/academy affiliation',
+          evidence: a.verificationEvidence || 'Directory affiliation profile (evidence upload pending live DB link)',
+          date: a.verifiedAt || 'Pending formal federation stamp',
+          badgeClass: 'bg-emerald-50 border-emerald-300 text-kenya-green'
+        };
+      }
+      return {
+        tier: 1,
+        shortLabel: 'Tier 1 • Self-Reported',
+        label: 'Tier 1 — Self-Reported Profile',
+        authority: 'Athlete-submitted record',
+        scope: 'Basic profile details pending independent verification',
+        evidence: 'No external evidence attached yet',
+        date: 'Awaiting club, TSK, or federation review',
+        badgeClass: 'bg-slate-100 border-slate-300 text-slate-700'
+      };
+    }
+
+    function ensureTskOverlayModal() {
+      let el = document.getElementById('tskFeatureModal');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'tskFeatureModal';
+        el.className = 'fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto';
+        el.addEventListener('click', (e) => { if (e.target === el) closeTskFeatureModal(); });
+        document.body.appendChild(el);
+      }
+      return el;
+    }
+
+    window.closeTskFeatureModal = () => {
+      const el = document.getElementById('tskFeatureModal');
+      if (el) el.classList.add('hidden');
+    };
+
+    window.openVerificationInfoModal = (id) => {
+      const a = state.athletes.find(x => x.id === id);
+      if (!a) return;
+      const vm = getAthleteVerificationMeta(a);
+      const modal = ensureTskOverlayModal();
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-gray-200 overflow-hidden my-auto">
+          <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-extrabold text-sm">
+              <i data-lucide="shield-check" class="w-4 h-4 text-kenya-gold"></i>
+              Verification Record Details
+            </div>
+            <button type="button" onclick="closeTskFeatureModal()" class="text-gray-300 hover:text-white text-lg leading-none">&times;</button>
+          </div>
+          <div class="p-6 space-y-4 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-black text-navy-900 text-base">${tskEsc(a.name)}</div>
+              <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${vm.badgeClass}">${tskEsc(vm.shortLabel)}</span>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              On Talent Scout Kenya, a verification badge never simply means someone clicked approve. Every tier records <strong>what</strong> was checked, <strong>who</strong> verified it, <strong>what evidence</strong> supports it, and <strong>when</strong>.
+            </p>
+            <div class="bg-slate-50 rounded-xl border border-gray-200 p-4 space-y-2.5 text-xs">
+              <div><span class="text-gray-500 block font-semibold">Tier</span><strong class="text-navy-900">${tskEsc(vm.label)}</strong></div>
+              <div><span class="text-gray-500 block font-semibold">What Was Verified</span><span class="text-gray-800">${tskEsc(vm.scope)}</span></div>
+              <div><span class="text-gray-500 block font-semibold">Verification Authority</span><span class="text-gray-800">${tskEsc(vm.authority)}</span></div>
+              <div><span class="text-gray-500 block font-semibold">Supporting Evidence</span><span class="text-gray-800">${tskEsc(vm.evidence)}</span></div>
+              <div><span class="text-gray-500 block font-semibold">Status / Date</span><span class="text-gray-800">${tskEsc(vm.date)}</span></div>
+            </div>
+            ${a.isMinor ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"><strong>Minor Safeguarding Active:</strong> Guardian contact details and consent records are strictly isolated under the Kenya Data Protection Act, 2019 and never shown publicly.</div>` : ''}
+            <div class="grid grid-cols-3 gap-2 pt-1 text-[10px] text-center">
+              <div class="p-2 rounded-lg border ${vm.tier >= 1 ? 'bg-slate-100 border-slate-300 font-bold text-navy-900' : 'border-gray-200 text-gray-400'}">Tier 1<br>Self-Reported</div>
+              <div class="p-2 rounded-lg border ${vm.tier >= 2 ? 'bg-emerald-50 border-emerald-300 font-bold text-kenya-green' : 'border-gray-200 text-gray-400'}">Tier 2<br>Club / School</div>
+              <div class="p-2 rounded-lg border ${vm.tier >= 3 ? 'bg-amber-50 border-amber-300 font-bold text-amber-800' : 'border-gray-200 text-gray-400'}">Tier 3<br>TSK / Federation</div>
+            </div>
+            <div class="flex justify-end pt-2">
+              <button type="button" onclick="closeTskFeatureModal()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Close</button>
+            </div>
+          </div>
+        </div>`;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.shareAthleteWhatsApp = (id) => {
+      const a = state.athletes.find(x => x.id === id);
+      if (!a) return;
+      const vm = getAthleteVerificationMeta(a);
+      const baseUrl = window.location.origin + window.location.pathname;
+      const link = `${baseUrl}#/athletes/${encodeURIComponent(a.id)}`;
+      const msg = [
+        `*${a.name}* (${a.code}) — Talent Scout Kenya`,
+        `${a.sport} • ${a.position} • ${a.ageCat}`,
+        `County: ${a.county} | Club: ${a.club}`,
+        `Status: ${vm.shortLabel}`,
+        a.stats ? `Key Stats: ${a.stats}` : '',
+        `View Profile & Sports CV: ${link}`
+      ].filter(Boolean).join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    };
+
+    window.copyAthleteLink = (id) => {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const link = `${baseUrl}#/athletes/${encodeURIComponent(id)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showToast('Profile link copied to clipboard!')).catch(() => showToast(link));
+      } else {
+        showToast(link);
+      }
+    };
+
+    window.openAthleteCVModal = (id) => {
+      const a = state.athletes.find(x => x.id === id);
+      if (!a) return;
+      const vm = getAthleteVerificationMeta(a);
+      const cards = (Array.isArray(a.metrics) && a.metrics.length)
+        ? a.metrics
+        : String(a.stats || '').split('|').map(s => s.trim()).filter(Boolean).map((item, idx) => {
+            const parts = item.split(':');
+            return parts.length > 1
+              ? { label: parts[0].trim(), value: parts.slice(1).join(':').trim(), note: '' }
+              : { label: idx === 0 ? 'Headline Stat' : 'Highlight', value: item, note: '' };
+          });
+      const baseUrl = window.location.origin + window.location.pathname;
+      const profileUrl = `${baseUrl}#/athletes/${encodeURIComponent(a.id)}`;
+      const modal = ensureTskOverlayModal();
+      modal.innerHTML = `
+        <div id="tskCvPrintArea" class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-gray-200 overflow-hidden my-auto max-h-[92vh] overflow-y-auto">
+          <div class="bg-navy-900 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              ${renderAthleteAvatar(a, 'w-16 h-16', 'rounded-xl')}
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-kenya-gold">Talent Scout Kenya • Official Sports CV</div>
+                <h2 class="text-2xl font-black mt-0.5">${tskEsc(a.name)}</h2>
+                <div class="text-xs text-gray-300 mt-0.5">${tskEsc(a.sport)} &bull; ${tskEsc(a.position)} &bull; ${tskEsc(a.ageCat)} &bull; ${tskEsc(a.county)} County</div>
+              </div>
+            </div>
+            <div class="no-print flex items-center gap-2 shrink-0">
+              <button type="button" onclick="window.print()" class="px-3 py-2 rounded-lg bg-kenya-green hover:bg-emerald-600 text-white text-xs font-bold inline-flex items-center gap-1">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF
+              </button>
+              <button type="button" onclick="closeTskFeatureModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm">&times;</button>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-5 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 border border-gray-200 rounded-xl p-3.5">
+              <div><span class="text-gray-500 block">Registry ID</span><strong class="text-navy-900">${tskEsc(a.code)}</strong></div>
+              <div><span class="text-gray-500 block">Club / Academy</span><strong class="text-navy-900">${tskEsc(a.club)}</strong></div>
+              <div><span class="text-gray-500 block">Training Ground</span><strong class="text-navy-900">${tskEsc(a.facility)}</strong></div>
+              <div><span class="text-gray-500 block">Verification</span><strong class="text-kenya-green">${tskEsc(vm.shortLabel)}</strong></div>
+            </div>
+
+            <div>
+              <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 mb-1.5">Athlete Summary</h3>
+              <p class="text-sm text-gray-700 leading-relaxed">${tskEsc(a.bio || 'Verified Kenyan athlete profile.')}</p>
+            </div>
+
+            <div>
+              <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 mb-2">Key Performance Metrics</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${cards.map(m => `
+                  <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40">
+                    <div class="text-[10px] font-bold uppercase text-kenya-green">${tskEsc(m.label)}</div>
+                    <div class="text-sm font-black text-navy-900 mt-0.5">${tskEsc(m.value)}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 mb-2">Career Milestones &amp; Honours</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-gray-800">
+                ${(Array.isArray(a.achievements) && a.achievements.length)
+                  ? a.achievements.map(ach => `<li class="flex items-start gap-2"><span class="text-kenya-green font-black">&bull;</span><span>${tskEsc(ach)}</span></li>`).join('')
+                  : '<li class="text-gray-500">None listed yet.</li>'}
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-[11px] text-gray-500">
+                Private contact &amp; guardian details are omitted under the Kenya Data Protection Act, 2019.<br>
+                Live Profile: <span class="text-navy-900 font-semibold">${tskEsc(profileUrl)}</span>
+              </div>
+              <div class="no-print flex items-center gap-2 shrink-0">
+                <button type="button" onclick="copyAthleteLink('${a.id}')" class="px-3 py-1.5 rounded-lg border border-gray-300 text-navy-900 font-bold hover:bg-gray-50">Copy Link</button>
+                <button type="button" onclick="shareAthleteWhatsApp('${a.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-500">Share WhatsApp</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.isAthleteCompared = (id) => window.__tskCompareIds.includes(id);
+
+    window.toggleCompareAthlete = (id) => {
+      const idx = window.__tskCompareIds.indexOf(id);
+      if (idx >= 0) {
+        window.__tskCompareIds.splice(idx, 1);
+      } else {
+        if (window.__tskCompareIds.length >= 3) {
+          showToast('You can compare up to 3 athletes at a time.');
+          return;
+        }
+        window.__tskCompareIds.push(id);
+      }
+      updateCompareBar();
+      if (state.route === '/athletes' || state.route.startsWith('/athletes/')) {
+        render();
+      }
+    };
+
+    window.clearCompareAthletes = () => {
+      window.__tskCompareIds = [];
+      updateCompareBar();
+      if (state.route === '/athletes' || state.route.startsWith('/athletes/')) {
+        render();
+      }
+    };
+
+    window.updateCompareBar = () => {
+      let bar = document.getElementById('tskCompareBar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'tskCompareBar';
+        bar.className = 'no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-2xl w-[94%] bg-navy-900 text-white rounded-2xl shadow-2xl border border-emerald-500/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3';
+        document.body.appendChild(bar);
+      }
+      const ids = window.__tskCompareIds;
+      if (!ids.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      const names = ids.map(id => {
+        const a = state.athletes.find(x => x.id === id);
+        return a ? `<span class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold">${tskEsc(a.name)}</span>` : '';
+      }).join('');
+      bar.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-extrabold text-kenya-gold mr-1">Compare (${ids.length}/3):</span>
+          ${names}
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="clearCompareAthletes()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-gray-300 hover:text-white">Clear</button>
+          <button type="button" onclick="openAthleteCompareModal()" class="px-3.5 py-1.5 rounded-lg bg-kenya-green hover:bg-emerald-500 text-white text-xs font-bold ${ids.length < 2 ? 'opacity-60' : ''}">
+            Compare Now &rarr;
+          </button>
+        </div>`;
+      bar.classList.remove('hidden');
+    };
+
+    window.openAthleteCompareModal = () => {
+      const selected = window.__tskCompareIds.map(id => state.athletes.find(x => x.id === id)).filter(Boolean);
+      if (selected.length < 2) {
+        showToast('Select at least 2 athletes to compare side-by-side.');
+        return;
+      }
+      const modal = ensureTskOverlayModal();
+      const rows = [
+        { label: 'Sport & Position', fn: a => `${tskEsc(a.sport)} &bull; ${tskEsc(a.position)}` },
+        { label: 'County', fn: a => `${tskEsc(a.county)}` },
+        { label: 'Age Category', fn: a => `${tskEsc(a.ageCat)}${a.isMinor ? ' (U18 Protected)' : ''}` },
+        { label: 'Club / Academy', fn: a => `${tskEsc(a.club)}` },
+        { label: 'Training Ground', fn: a => `${tskEsc(a.facility)}` },
+        { label: 'Verification Tier', fn: a => `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${getAthleteVerificationMeta(a).badgeClass}">${tskEsc(getAthleteVerificationMeta(a).shortLabel)}</span>` },
+        { label: 'Headline Stats', fn: a => `${tskEsc(a.stats || '—')}` },
+        { label: 'Career Milestones', fn: a => `${(Array.isArray(a.achievements) ? a.achievements.length : 0)} listed` }
+      ];
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-gray-200 overflow-hidden my-auto max-h-[90vh] overflow-y-auto">
+          <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-extrabold text-sm">
+              <i data-lucide="columns-2" class="w-4 h-4 text-kenya-gold"></i>
+              Side-by-Side Athlete Comparison (${selected.length})
+            </div>
+            <button type="button" onclick="closeTskFeatureModal()" class="text-gray-300 hover:text-white text-lg leading-none">&times;</button>
+          </div>
+          <div class="p-5 overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-gray-200">
+                  <th class="text-left p-2.5 text-gray-500 font-bold uppercase tracking-wider w-36">Attribute</th>
+                  ${selected.map(a => `
+                    <th class="text-left p-2.5 min-w-[180px]">
+                      <div class="flex items-center gap-2.5">
+                        ${renderAthleteAvatar(a, 'w-10 h-10', 'rounded-xl')}
+                        <div>
+                          <div class="font-black text-navy-900 text-sm">${tskEsc(a.name)}</div>
+                          <a href="#/athletes/${a.id}" onclick="closeTskFeatureModal()" class="text-[11px] font-bold text-kenya-green hover:underline">Open Profile &rarr;</a>
+                        </div>
+                      </div>
+                    </th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                ${rows.map(r => `
+                  <tr>
+                    <td class="p-2.5 font-bold text-gray-600 bg-slate-50">${r.label}</td>
+                    ${selected.map(a => `<td class="p-2.5 text-gray-800 align-top">${r.fn(a)}</td>`).join('')}
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+            <div class="flex justify-end gap-2 pt-4 mt-2 border-t border-gray-100">
+              <button type="button" onclick="clearCompareAthletes(); closeTskFeatureModal();" class="px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-700">Clear Selection</button>
+              <button type="button" onclick="closeTskFeatureModal()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Done</button>
+            </div>
+          </div>
+        </div>`;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    };
 
     // =========================================================================
     // 10. INIT

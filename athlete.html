@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athlete Portal — Talent Scout Kenya (TSK)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <div id="portalRoot" class="min-h-screen flex items-center justify-center bg-[#07110e] text-white">
+    <div class="text-sm font-bold text-emerald-200 animate-pulse">Verifying Athlete Portal access…</div>
+  </div>
+
+  <script type="module">
+    import { requirePortal, signOutToLogin } from './js/core/auth-guard.js';
+    import { uploadPortalFile } from './js/core/supabase.js';
+    import { esc, fmtDate, safeUrl, statusBadge } from './js/core/sanitize.js';
+
+    const root = document.getElementById('portalRoot');
+    const auth = await requirePortal('athlete', root);
+    if (!auth) throw new Error('Portal access denied');
+
+    const { sb, access } = auth;
+    const state = {
+      tab: 'overview',
+      athlete: null,
+      safeguarding: null,
+      notifications: [],
+      directory: [],
+      errors: []
+    };
+
+    async function loadData() {
+      state.errors = [];
+      const [athRes, notifRes, dirRes] = await Promise.all([
+        sb.from('athletes').select('*').eq('profile_id', access.user_id).maybeSingle(),
+        sb.from('notifications').select('*').eq('user_id', access.user_id).order('created_at', { ascending: false }).limit(30),
+        sb.from('athletes_public_directory').select('id, tsk_code, full_name, sport, position, county, club, age_category, verification_status').limit(40)
+      ]);
+      if (athRes.error) state.errors.push(`athletes: ${athRes.error.message}`);
+      else state.athlete = athRes.data;
+
+      if (notifRes.error) state.errors.push(`notifications: ${notifRes.error.message}`);
+      else state.notifications = notifRes.data || [];
+
+      if (dirRes.error) state.errors.push(`athletes_public_directory: ${dirRes.error.message}`);
+      else state.directory = dirRes.data || [];
+
+      if (state.athlete?.id) {
+        const sgRes = await sb.from('athlete_safeguarding')
+          .select('is_minor, guardian_consent, consent_verified_at, updated_at')
+          .eq('athlete_id', state.athlete.id).maybeSingle();
+        if (sgRes.error) state.errors.push(`athlete_safeguarding: ${sgRes.error.message}`);
+        else state.safeguarding = sgRes.data;
+      }
+      render();
+    }
+
+    function navBtn(id, label) {
+      const active = state.tab === id;
+      return `<button data-tab="${id}" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
+        active ? 'bg-emerald-600 text-white shadow' : 'text-emerald-100/75 hover:bg-white/10 hover:text-white'
+      }">${esc(label)}</button>`;
+    }
+
+    function renderErrorBanner() {
+      if (!state.errors.length) return '';
+      return `<div class="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+        <strong>Database diagnostics:</strong> ${state.errors.map(e => esc(e)).join(' • ')}
+      </div>`;
+    }
+
+    function renderOverview() {
+      const a = state.athlete;
+      const unread = state.notifications.filter(n => !n.is_read).length;
+      const fields = ['full_name', 'sport', 'position', 'county', 'club', 'stats', 'bio', 'photo_url'];
+      const complete = a ? Math.round((fields.filter(k => a[k] && String(a[k]).trim()).length / fields.length) * 100) : 0;
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Verification Status</div>
+            <div class="mt-2"><span class="px-2.5 py-1 rounded-full border text-xs font-bold ${statusBadge(a?.verification_status || access.status)}">${esc(a?.verification_status || 'No Profile Yet')}</span></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Profile Completeness</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">${complete}%</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Visibility</div>
+            <div class="text-sm font-extrabold text-emerald-700 mt-1">${esc(a?.visibility || 'Not Set')}</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Unread Notifications</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">${unread}</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h2 class="text-lg font-black">Welcome, ${esc(access.full_name || access.email)}</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            This is your private <strong>Athlete Portal</strong>. You can update only your own permitted sporting details, choose your visibility level, check verification status, and browse other verified Kenyan athletes in read-only mode.
+          </p>
+          ${!a ? `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">No athlete record is linked to your account yet. Go to <strong>My Profile &amp; Privacy</strong> to create yours.</div>` : ''}
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button data-goto="profile" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Edit My Profile</button>
+            <a href="index.html#/athletes" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Browse Public Directory</a>
+          </div>
+        </div>`;
+    }
+
+    function renderProfileTab() {
+      const a = state.athlete || {};
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-black">My Athlete Profile &amp; Privacy</h2>
+              <p class="text-xs text-slate-500">Verification status and safeguarding approvals are controlled exclusively by TSK administrators.</p>
+            </div>
+            ${a.tsk_code ? `<span class="px-3 py-1 rounded-full bg-slate-100 text-xs font-bold text-slate-700">${esc(a.tsk_code)}</span>` : ''}
+          </div>
+          <div id="profileMsg" class="hidden p-3 rounded-xl text-xs border"></div>
+
+          <form id="athleteForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div><label class="font-bold text-slate-700 block mb-1">Full Name *</label><input name="full_name" required value="${esc(a.full_name || access.full_name || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700 block mb-1">Sport *</label><input name="sport" required value="${esc(a.sport || '')}" placeholder="e.g. Athletics, Football, Rugby" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700 block mb-1">Position / Event *</label><input name="position" required value="${esc(a.position || '')}" placeholder="e.g. Striker, 1500m" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700 block mb-1">County *</label><input name="county" required value="${esc(a.county || '')}" placeholder="e.g. Nairobi, Uasin Gishu" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700 block mb-1">Club / School / Academy</label><input name="club" value="${esc(a.club || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700 block mb-1">Training Facility</label><input name="facility_name" value="${esc(a.facility_name || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700 block mb-1">Age Category</label>
+              <select name="age_category" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                ${['Senior', 'U23', 'U21', 'U20', 'U18'].map(opt => `<option value="${opt}" ${(a.age_category || 'Senior') === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="font-bold text-slate-700 block mb-1">Profile Visibility</label>
+              <select name="visibility" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                ${['private', 'verified_scouts_only', 'public'].map(v => `<option value="${v}" ${(a.visibility || 'verified_scouts_only') === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </div>
+            <div class="md:col-span-2"><label class="font-bold text-slate-700 block mb-1">Headline Stats / Personal Bests</label><input name="stats" value="${esc(a.stats || '')}" placeholder="e.g. 1500m PB: 3:52.4 | 800m: 1:47.1" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div class="md:col-span-2"><label class="font-bold text-slate-700 block mb-1">Video Highlight URL (YouTube / Vimeo)</label><input name="video_url" type="url" value="${esc(a.video_url || '')}" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div class="md:col-span-2"><label class="font-bold text-slate-700 block mb-1">Sporting Bio</label><textarea name="bio" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300">${esc(a.bio || '')}</textarea></div>
+            <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-bold text-slate-600">Upload Profile Photo (max 2 MB, JPG/PNG/WebP):</label>
+                <input id="photoUpload" type="file" accept="image/jpeg,image/png,image/webp" class="text-[11px]" />
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Save Profile</button>
+            </div>
+          </form>
+        </div>`;
+    }
+
+    function renderVerificationTab() {
+      const a = state.athlete;
+      const sg = state.safeguarding;
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+          <h2 class="text-lg font-black">Verification &amp; Minor Safeguarding Status</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="font-extrabold text-slate-700 uppercase tracking-wider text-[10px]">Athlete Verification</div>
+              <div>Status: <span class="px-2 py-0.5 rounded-full border font-bold ${statusBadge(a?.verification_status || 'pending')}">${esc(a?.verification_status || 'No profile yet')}</span></div>
+              <div>Verified Date: <strong>${esc(fmtDate(a?.verified_at))}</strong></div>
+              <div>Account Status: <strong>${esc(access.status)}</strong></div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+              <div class="font-extrabold text-emerald-800 uppercase tracking-wider text-[10px]">Safeguarding Record</div>
+              <div>Minor Account: <strong>${sg ? (sg.is_minor ? 'Yes (Protected)' : 'No') : (a?.is_minor ? 'Yes' : 'Not flagged')}</strong></div>
+              <div>Guardian Consent: <strong>${sg ? (sg.guardian_consent ? 'Verified' : 'Pending') : 'N/A'}</strong></div>
+              <div>Consent Verified At: <strong>${esc(fmtDate(sg?.consent_verified_at))}</strong></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl border border-dashed border-slate-300 text-xs text-slate-600 space-y-2">
+            <div class="font-bold text-slate-800">Upload Verification Document (Private Bucket, max 5 MB)</div>
+            <p>Stored privately in <code>verification-docs</code> — accessible only to you and authorized TSK administrators via short-lived signed URLs.</p>
+            <input id="docUpload" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" class="text-xs" />
+            <div id="docMsg" class="hidden text-xs font-semibold"></div>
+          </div>
+        </div>`;
+    }
+
+    function renderNotificationsTab() {
+      if (!state.notifications.length) {
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No notifications yet.</div>`;
+      }
+      return `<div class="space-y-2.5">${state.notifications.map(n => `
+        <div class="bg-white rounded-2xl border ${n.is_read ? 'border-slate-200' : 'border-emerald-300 bg-emerald-50/30'} p-4 flex items-start justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm text-slate-900">${esc(n.title)}</div>
+            <div class="text-xs text-slate-600 mt-1">${esc(n.body)}</div>
+            <div class="text-[10px] text-slate-400 mt-1">${esc(fmtDate(n.created_at))}</div>
+          </div>
+          ${!n.is_read ? `<button data-read="${n.id}" class="mark-read px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shrink-0">Mark Read</button>` : ''}
+        </div>`).join('')}</div>`;
+    }
+
+    function renderBrowseTab() {
+      if (!state.directory.length) {
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No public athlete directory records available yet.</div>`;
+      }
+      return `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${state.directory.map(d => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-black text-sm text-slate-900">${esc(d.full_name)}</div>
+            <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${statusBadge(d.verification_status)}">${esc(d.verification_status || 'public')}</span>
+          </div>
+          <div class="text-emerald-700 font-semibold">${esc(d.sport)} • ${esc(d.position)}</div>
+          <div class="text-slate-600">${esc(d.county)} • ${esc(d.age_category || 'Senior')}</div>
+          <div class="text-slate-500">${esc(d.club || 'Unattached')}</div>
+          <div class="text-[10px] text-slate-400 pt-1">Read-only public view</div>
+        </div>`).join('')}</div>`;
+    }
+
+    function render() {
+      const content = state.tab === 'overview' ? renderOverview()
+        : state.tab === 'profile' ? renderProfileTab()
+        : state.tab === 'verification' ? renderVerificationTab()
+        : state.tab === 'notifications' ? renderNotificationsTab()
+        : renderBrowseTab();
+
+      root.className = 'min-h-screen flex flex-col lg:flex-row bg-slate-50 text-slate-900';
+      root.innerHTML = `
+        <aside class="lg:w-64 bg-[#0b1915] text-white p-5 flex flex-col gap-5 shrink-0">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-amber-400">TSK • Athlete Portal</div>
+            <div class="text-base font-black mt-1 truncate">${esc(access.full_name || access.email)}</div>
+            <div class="text-[11px] text-emerald-200/70 truncate">${esc(access.email)}</div>
+          </div>
+          <nav class="space-y-1.5 flex-1">
+            ${navBtn('overview', 'Overview')}
+            ${navBtn('profile', 'My Profile & Privacy')}
+            ${navBtn('verification', 'Verification Status')}
+            ${navBtn('notifications', 'Notifications')}
+            ${navBtn('browse', 'Browse Athletes (Read-Only)')}
+          </nav>
+          <div class="space-y-2 pt-4 border-t border-white/10">
+            <a href="index.html" class="block text-center px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Public Showcase</a>
+            <button id="signOutBtn" class="w-full px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-bold border border-rose-400/30">Sign Out</button>
+          </div>
+        </aside>
+        <main class="flex-1 p-5 sm:p-8 max-w-6xl">
+          ${renderErrorBanner()}
+          ${content}
+        </main>`;
+
+      root.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; render(); }));
+      root.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.goto; render(); }));
+      document.getElementById('signOutBtn')?.addEventListener('click', () => signOutToLogin('athlete'));
+
+      document.getElementById('athleteForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const msg = document.getElementById('profileMsg');
+        const payload = {
+          full_name: fd.get('full_name').toString().trim(),
+          sport: fd.get('sport').toString().trim(),
+          position: fd.get('position').toString().trim(),
+          county: fd.get('county').toString().trim(),
+          club: fd.get('club').toString().trim() || null,
+          facility_name: fd.get('facility_name').toString().trim() || null,
+          age_category: fd.get('age_category').toString(),
+          visibility: fd.get('visibility').toString(),
+          stats: fd.get('stats').toString().trim() || null,
+          video_url: safeUrl(fd.get('video_url')) || null,
+          bio: fd.get('bio').toString().trim() || null
+        };
+        try {
+          if (state.athlete?.id) {
+            const { error } = await sb.from('athletes').update(payload).eq('id', state.athlete.id).eq('profile_id', access.user_id);
+            if (error) throw error;
+          } else {
+            const tskCode = `TSK-${Math.floor(100000 + Math.random() * 900000)}`;
+            const { error } = await sb.from('athletes').insert({ ...payload, profile_id: access.user_id, tsk_code: tskCode, verification_status: 'pending' });
+            if (error) throw error;
+          }
+          msg.className = 'p-3 rounded-xl text-xs border bg-emerald-50 border-emerald-200 text-emerald-800';
+          msg.textContent = 'Profile saved.';
+          msg.classList.remove('hidden');
+          await loadData();
+        } catch (err) {
+          msg.className = 'p-3 rounded-xl text-xs border bg-rose-50 border-rose-200 text-rose-800';
+          msg.textContent = err?.message || 'Failed to save profile.';
+          msg.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('photoUpload')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file || !state.athlete?.id) return;
+        const msg = document.getElementById('profileMsg');
+        try {
+          const uploaded = await uploadPortalFile('athlete-photos', file, access.user_id, 'avatar');
+          const { error } = await sb.from('athletes').update({ photo_url: uploaded.url }).eq('id', state.athlete.id).eq('profile_id', access.user_id);
+          if (error) throw error;
+          await loadData();
+        } catch (err) {
+          msg.className = 'p-3 rounded-xl text-xs border bg-rose-50 border-rose-200 text-rose-800';
+          msg.textContent = err?.message || 'Photo upload failed.';
+          msg.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('docUpload')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        const msg = document.getElementById('docMsg');
+        if (!file) return;
+        try {
+          const uploaded = await uploadPortalFile('verification-docs', file, access.user_id, 'verify');
+          msg.className = 'text-xs font-semibold text-emerald-700';
+          msg.textContent = `Uploaded privately: ${uploaded.path}`;
+          msg.classList.remove('hidden');
+        } catch (err) {
+          msg.className = 'text-xs font-semibold text-rose-700';
+          msg.textContent = err?.message || 'Document upload failed.';
+          msg.classList.remove('hidden');
+        }
+      });
+
+      root.querySelectorAll('.mark-read').forEach(b => b.addEventListener('click', async () => {
+        await sb.from('notifications').update({ is_read: true }).eq('id', b.dataset.read).eq('user_id', access.user_id);
+        await loadData();
+      }));
+    }
+
+    await loadData();
+  </script>
+</body>
+</html>

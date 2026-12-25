@@ -3,205 +3,1002 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TSK Console — Operations</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>TSK Admin Command Center — Talent Scout Kenya</title>
+  <meta name="theme-color" content="#0C100D" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            navy: { 800: '#161e18', 900: '#0c100d', 950: '#050605' },
-            kenya: { green: '#006633', red: '#bb0000', gold: '#f4b400' }
-          },
           fontFamily: {
-            display: ['Outfit', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif']
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Outfit"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            navy: { 950: '#050605', 900: '#0C100D', 800: '#161E18', 700: '#243027' },
+            kenya: { green: '#006633', red: '#BB0000', gold: '#D4AF37' }
           }
         }
       }
     };
   </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .kenya-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, #050605 0%, #050605 26%, #ffffff 26%, #ffffff 28%, #BB0000 28%, #BB0000 66%, #ffffff 66%, #ffffff 68%, #006633 68%, #006633 100%);
+    }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(0,102,51,0.32), rgba(0,102,51,0.08));
+      border-color: rgba(16,185,129,0.45);
+      color: #ffffff;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body class="bg-slate-50 text-navy-900 font-sans min-h-screen">
-  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-navy-950">
-    <div class="w-full max-w-sm bg-white rounded-3xl p-7 shadow-2xl border border-gray-200">
-      <div class="mb-6">
-        <div class="text-[11px] font-bold uppercase tracking-widest text-kenya-green">Talent Scout Kenya</div>
-        <h1 class="font-display text-2xl font-extrabold text-navy-900 mt-1">Admin Sign In</h1>
+<body class="bg-slate-100 text-navy-900 font-sans min-h-screen">
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="min-h-screen flex flex-col justify-center items-center p-4" style="background: radial-gradient(circle at 20% 20%, #0b2e1d 0%, #0C100D 45%, #050605 100%);">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/10">
+      <div class="kenya-stripe"></div>
+      <div class="p-7 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-11 h-11 rounded-2xl bg-navy-900 text-kenya-gold flex items-center justify-center shadow-lg">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="font-display font-black text-xl text-navy-900 leading-tight">TSK Admin Console</h1>
+            <p class="text-xs text-gray-500">Talent Scout Kenya · Isolated Backend Portal</p>
+          </div>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-xs font-bold text-gray-700 mb-1">Administrator Email</label>
+            <input id="loginEmail" type="email" autocomplete="email" required placeholder="admin@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-kenya-green" />
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-kenya-green" />
+          </div>
+          <div id="loginError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3"></div>
+          <button id="loginBtn" type="submit"
+            class="w-full py-3 rounded-xl bg-kenya-green hover:bg-emerald-800 text-white font-bold text-sm shadow-lg shadow-emerald-950/20 flex items-center justify-center gap-2 transition-colors">
+            <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Command Center
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
+          <span>Project: <code class="font-mono font-bold text-navy-800">otckkigltoajuptzmypv</code></span>
+          <a href="./index.html" class="font-bold text-kenya-green hover:underline">&larr; Public Site</a>
+        </div>
       </div>
-      <form id="adminLoginForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">Email</label>
-          <input id="admEmail" type="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-kenya-green" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">Password</label>
-          <input id="admPw" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-kenya-green" />
-        </div>
-        <div id="admErr" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-kenya-red font-semibold"></div>
-        <button id="admBtn" type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold transition">Sign In</button>
-      </form>
     </div>
   </div>
 
-  <div id="consoleNotice" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold shadow-lg"></div>
-  <div id="consoleView" class="hidden min-h-screen">
-    <header class="bg-navy-900 text-white border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <span class="font-display text-lg font-extrabold tracking-tight">TSK Console</span>
-          <span id="admBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-white/10 text-kenya-gold font-semibold"></span>
-        </div>
-        <button id="admLogout" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Sign Out</button>
-      </div>
-    </header>
+  <!-- DASHBOARD APP -->
+  <div id="appView" class="hidden min-h-screen flex flex-col lg:flex-row">
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-gray-200"><div class="text-xs text-gray-500">Athletes</div><div id="kpiAth" class="font-display text-3xl font-extrabold mt-1">0</div></div>
-        <div class="bg-white p-5 rounded-2xl border border-gray-200"><div class="text-xs text-gray-500">Scouts &amp; Coaches</div><div id="kpiSct" class="font-display text-3xl font-extrabold mt-1">0</div></div>
-        <div class="bg-white p-5 rounded-2xl border border-gray-200"><div class="text-xs text-gray-500">Pending Approvals</div><div id="kpiPend" class="font-display text-3xl font-extrabold text-amber-600 mt-1">0</div></div>
-        <div class="bg-white p-5 rounded-2xl border border-gray-200"><div class="text-xs text-gray-500">Audit Events</div><div id="kpiAud" class="font-display text-3xl font-extrabold text-kenya-green mt-1">0</div></div>
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-navy-900 text-white shrink-0 border-r border-white/10">
+      <div class="kenya-stripe"></div>
+      <div class="p-5 border-b border-white/10 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-kenya-green/25 border border-emerald-500/40 flex items-center justify-center text-kenya-gold">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-display font-black text-base leading-tight">TSK Console</div>
+          <div class="text-[11px] text-emerald-300 truncate">Backend Command Center</div>
+        </div>
       </div>
 
-      <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-          <h2 class="font-display text-base font-bold">Scout &amp; Coach Verification Queue</h2>
-          <button id="refreshBtn" type="button" class="text-xs font-semibold text-kenya-green hover:underline">Refresh</button>
-        </div>
-        <div id="scoutsList" class="divide-y divide-gray-100 text-sm"></div>
-      </section>
+      <nav class="p-3 space-y-1.5 flex-1">
+        <button data-tab="overview" class="nav-item active w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm font-semibold text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Overview</span>
+        </button>
+        <button data-tab="approvals" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm font-semibold text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="user-check" class="w-4 h-4"></i><span>Approvals Queue</span></span>
+          <span id="navPendingBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-kenya-red text-white">0</span>
+        </button>
+        <button data-tab="athletes" class="nav-item w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm font-semibold text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+          <i data-lucide="trophy" class="w-4 h-4"></i><span>Athletes</span>
+        </button>
+        <button data-tab="users" class="nav-item w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm font-semibold text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+          <i data-lucide="users" class="w-4 h-4"></i><span>Users &amp; Roles</span>
+        </button>
+        <button data-tab="safeguarding" class="nav-item w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm font-semibold text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i><span>Minor Safeguarding</span>
+        </button>
+        <button data-tab="audit" class="nav-item w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm font-semibold text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+          <i data-lucide="file-text" class="w-4 h-4"></i><span>Audit Log</span>
+        </button>
+      </nav>
 
-      <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-        <div class="px-5 py-4 border-b border-gray-100">
-          <h2 class="font-display text-base font-bold">Athletes</h2>
+      <div class="p-4 border-t border-white/10 space-y-3">
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+          <div id="adminName" class="text-xs font-extrabold text-white truncate">Admin</div>
+          <div id="adminEmail" class="text-[11px] text-gray-400 truncate"></div>
+          <span id="adminRoleBadge" class="inline-block mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-kenya-gold text-navy-950">ADMIN</span>
         </div>
-        <div id="athletesList" class="divide-y divide-gray-100 text-sm"></div>
-      </section>
+        <div class="flex gap-2">
+          <a href="./index.html" class="flex-1 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-center text-xs font-bold text-gray-200">Public Site</a>
+          <button id="signOutBtnDesktop" class="flex-1 py-2 rounded-lg bg-red-900/40 hover:bg-red-800/60 border border-red-500/30 text-xs font-bold text-red-200">Sign Out</button>
+        </div>
+      </div>
+    </aside>
 
-      <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-        <div class="px-5 py-4 border-b border-gray-100">
-          <h2 class="font-display text-base font-bold">Recent Audit Log</h2>
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+        <div class="lg:hidden kenya-stripe"></div>
+        <div class="px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="pageTitle" class="font-display text-lg sm:text-xl font-black text-navy-900">Overview</h2>
+            <p id="pageSub" class="text-xs text-gray-500">Live Supabase backend — project <code class="font-mono">otckkigltoajuptzmypv</code></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="lastSynced" class="hidden sm:inline text-[11px] text-gray-400 font-medium"></span>
+            <button id="refreshBtn" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-kenya-green text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+            </button>
+            <button id="signOutBtnMobile" class="lg:hidden px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-700">Sign Out</button>
+          </div>
         </div>
-        <div id="auditList" class="divide-y divide-gray-100 text-xs"></div>
-      </section>
-    </main>
+        <!-- Mobile Tab Bar -->
+        <div class="lg:hidden flex gap-1.5 overflow-x-auto no-scrollbar px-4 pb-2.5">
+          <button data-tab="overview" class="nav-item active px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-navy-900 text-white">Overview</button>
+          <button data-tab="approvals" class="nav-item px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-gray-100 text-gray-700">Approvals</button>
+          <button data-tab="athletes" class="nav-item px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-gray-100 text-gray-700">Athletes</button>
+          <button data-tab="users" class="nav-item px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-gray-100 text-gray-700">Users</button>
+          <button data-tab="safeguarding" class="nav-item px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-gray-100 text-gray-700">Safeguarding</button>
+          <button data-tab="audit" class="nav-item px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-gray-100 text-gray-700">Audit Log</button>
+        </div>
+      </header>
+
+      <!-- Diagnostics Banner (shows exact RLS/query errors instead of silent zeros) -->
+      <div id="diagBanner" class="hidden mx-4 sm:mx-6 lg:mx-8 mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 space-y-1"></div>
+
+      <!-- Dynamic Tab Body -->
+      <main id="tabContent" class="p-4 sm:p-6 lg:p-8 flex-1 space-y-6"></main>
+    </div>
   </div>
+
+  <!-- ACTION MODAL -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200">
+      <div class="kenya-stripe"></div>
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <h3 id="modalTitle" class="font-display text-lg font-black text-navy-900">Action</h3>
+            <p id="modalSub" class="text-xs text-gray-500 mt-0.5"></p>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div id="modalBody" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-xl text-xs font-bold text-white flex items-center gap-2 max-w-sm"></div>
 
   <script>
     const SUPABASE_URL = 'https://otckkigltoajuptzmypv.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_HAjrmveE_6UXd2vHtyw8Uw_l0jZf6q6';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    function esc(v) {
-      return String(v == null ? '' : v)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    function showErr(msg) {
-      const el = document.getElementById('admErr');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    async function loadData() {
-      const [athRes, sctRes, audRes] = await Promise.all([
-        sb.from('athletes').select('id,tsk_code,full_name,sport,county,verification_status,visibility,is_minor').order('created_at', { ascending: false }).limit(50),
-        sb.from('scouts').select('id,sport,organisation,application_role,verification_status,doc_url,profiles!inner(full_name,email,status)').order('created_at', { ascending: false }).limit(50),
-        sb.from('audit_logs').select('actor_name,action,target_type,created_at').order('created_at', { ascending: false }).limit(30)
-      ]);
-      const athletes = athRes.data || [];
-      const scouts = sctRes.data || [];
-      const audits = audRes.data || [];
-
-      document.getElementById('kpiAth').textContent = athletes.length;
-      document.getElementById('kpiSct').textContent = scouts.length;
-      document.getElementById('kpiPend').textContent = scouts.filter(s => s.verification_status === 'pending_approval' || s.verification_status === 'pending_email').length;
-      document.getElementById('kpiAud').textContent = audits.length;
-
-      document.getElementById('scoutsList').innerHTML = scouts.length ? scouts.map(s => {
-        const p = s.profiles || {};
-        return `<div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="font-semibold text-navy-900">${esc(p.full_name || 'Applicant')} <span class="text-xs font-normal text-gray-500">(${esc(s.application_role || 'scout')} · ${esc(s.sport)})</span></div>
-            <div class="text-xs text-gray-500">${esc(p.email)} · ${esc(s.organisation || 'Independent')} · Status: <strong>${esc(s.verification_status)}</strong></div>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="reviewAccount('${esc(s.id)}','verified')" class="px-3 py-1.5 rounded-lg bg-kenya-green text-white text-xs font-semibold">Approve</button>
-            <button type="button" onclick="reviewAccount('${esc(s.id)}','suspended')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-semibold">Suspend</button>
-            <button type="button" onclick="reviewAccount('${esc(s.id)}','rejected')" class="px-3 py-1.5 rounded-lg bg-red-50 text-kenya-red text-xs font-semibold">Reject</button>
-          </div>
-        </div>`;
-      }).join('') : '<div class="px-5 py-6 text-xs text-gray-500">No scout or coach records found.</div>';
-
-      document.getElementById('athletesList').innerHTML = athletes.length ? athletes.map(a => `
-        <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="font-semibold text-navy-900">${esc(a.full_name)} <span class="text-xs font-normal text-gray-500">(${esc(a.tsk_code)})</span></div>
-            <div class="text-xs text-gray-500">${esc(a.sport)} · ${esc(a.county)} · ${esc(a.visibility)}${a.is_minor ? ' · U18' : ''}</div>
-          </div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900">${esc(a.verification_status)}</span>
-        </div>`).join('') : '<div class="px-5 py-6 text-xs text-gray-500">No athlete records found.</div>';
-
-      document.getElementById('auditList').innerHTML = audits.length ? audits.map(l => `
-        <div class="px-5 py-2.5 flex items-center justify-between gap-2">
-          <div><strong>${esc(l.actor_name)}</strong> — ${esc(l.action)}</div>
-          <span class="text-gray-400 shrink-0">${esc(String(l.created_at || '').slice(0, 16).replace('T', ' '))}</span>
-        </div>`).join('') : '<div class="px-5 py-6 text-xs text-gray-500">No audit events yet.</div>';
-    }
-
-    window.reviewAccount = async (id, status) => {
-      const { error } = await sb.rpc('admin_review_account', {
-        p_target_profile_id: id,
-        p_new_status: status,
-        p_reason: 'Console review'
-      });
-      if (error) { const n = document.getElementById('consoleNotice'); n.textContent = 'Unable to update account status.'; n.classList.remove('hidden'); setTimeout(() => n.classList.add('hidden'), 3200); return; }
-      loadData();
+    const state = {
+      session: null,
+      me: null,
+      tab: 'overview',
+      profiles: [],
+      scouts: [],
+      athletes: [],
+      safeguarding: [],
+      auditLogs: [],
+      errors: [],
+      search: { approvals: '', athletes: '', users: '', audit: '' },
+      filter: { athletesStatus: 'all', usersRole: 'all', usersStatus: 'all' }
     };
 
-    async function verifyAdminSession() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session) return false;
-      const { data: prof } = await sb.from('profiles').select('full_name,role,status').eq('id', session.user.id).maybeSingle();
-      if (!prof || !['admin', 'super_admin'].includes(prof.role) || prof.status !== 'verified') {
-        await sb.auth.signOut();
-        return false;
-      }
-      document.getElementById('admBadge').textContent = prof.full_name;
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('consoleView').classList.remove('hidden');
-      await loadData();
-      return true;
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const fmtDate = (d) => d ? new Date(d).toLocaleString('en-KE', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+    const maskPhone = (p) => {
+      if (!p) return '—';
+      const s = String(p);
+      return s.length > 4 ? '•••••' + s.slice(-4) : '••••';
+    };
+
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-xl text-xs font-bold text-white max-w-sm ' +
+        (type === 'error' ? 'bg-kenya-red' : 'bg-kenya-green');
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3600);
     }
 
-    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+    function statusBadge(st) {
+      const s = String(st || 'unknown').toLowerCase();
+      const map = {
+        verified: 'bg-emerald-50 text-kenya-green border-emerald-200',
+        approved: 'bg-emerald-50 text-kenya-green border-emerald-200',
+        pending_approval: 'bg-amber-50 text-amber-800 border-amber-200',
+        pending_email: 'bg-sky-50 text-sky-800 border-sky-200',
+        under_review: 'bg-purple-50 text-purple-800 border-purple-200',
+        pending: 'bg-amber-50 text-amber-800 border-amber-200',
+        rejected: 'bg-red-50 text-red-700 border-red-200',
+        suspended: 'bg-red-50 text-red-800 border-red-200',
+        flagged: 'bg-orange-50 text-orange-800 border-orange-200',
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide border ${map[s] || 'bg-gray-100 text-gray-700 border-gray-200'}">${esc(s.replace(/_/g, ' '))}</span>`;
+    }
+
+    function roleBadge(r) {
+      const role = String(r || 'user').toLowerCase();
+      const cls = role === 'super_admin' ? 'bg-kenya-gold text-navy-950'
+        : role === 'admin' ? 'bg-navy-900 text-white'
+        : role === 'scout' || role === 'coach' ? 'bg-emerald-100 text-kenya-green'
+        : 'bg-slate-100 text-slate-700';
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${cls}">${esc(role.replace(/_/g, ' '))}</span>`;
+    }
+
+    function openModal(title, sub, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalSub').textContent = sub || '';
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+    window.closeModal = closeModal;
+
+    function downloadCSV(filename, headers, rows) {
+      const csv = [headers, ...rows].map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function loadAllData() {
+      state.errors = [];
+      const [pRes, sRes, aRes, sgRes, logRes] = await Promise.all([
+        sb.from('profiles').select('id, full_name, email, role, status, county, email_verified_at, created_at').order('created_at', { ascending: false }).limit(200),
+        sb.from('scouts').select('*').order('created_at', { ascending: false }).limit(200),
+        sb.from('athletes').select('id, profile_id, registered_by_scout_id, full_name, sport, county, club_academy, verification_status, visibility, is_minor, created_at').order('created_at', { ascending: false }).limit(200),
+        sb.from('athlete_safeguarding').select('*').order('updated_at', { ascending: false }).limit(200),
+        sb.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(100)
+      ]);
+
+      if (pRes.error) state.errors.push(`profiles: ${pRes.error.message}`);
+      else state.profiles = pRes.data || [];
+
+      if (sRes.error) state.errors.push(`scouts: ${sRes.error.message}`);
+      else state.scouts = sRes.data || [];
+
+      if (aRes.error) state.errors.push(`athletes: ${aRes.error.message}`);
+      else state.athletes = aRes.data || [];
+
+      if (sgRes.error) state.errors.push(`athlete_safeguarding: ${sgRes.error.message}`);
+      else state.safeguarding = sgRes.data || [];
+
+      if (logRes.error) state.errors.push(`audit_logs: ${logRes.error.message}`);
+      else state.auditLogs = logRes.data || [];
+
+      // Diagnostic banner
+      const diag = document.getElementById('diagBanner');
+      if (state.errors.length) {
+        diag.innerHTML = `<div class="font-extrabold flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Some queries returned database/RLS notices:</div>` +
+          state.errors.map(e => `<div class="font-mono text-[11px]">• ${esc(e)}</div>`).join('');
+        diag.classList.remove('hidden');
+      } else {
+        diag.classList.add('hidden');
+      }
+
+      document.getElementById('lastSynced').textContent = 'Synced ' + new Date().toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' });
+
+      const pendingCount = getPendingAccounts().length;
+      const badge = document.getElementById('navPendingBadge');
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      renderTab();
+    }
+
+    function getPendingAccounts() {
+      return state.profiles.filter(p =>
+        ['pending_email', 'pending_approval', 'under_review', 'pending'].includes(String(p.status || '').toLowerCase())
+      );
+    }
+
+    function isSuperAdmin() {
+      return state.me && state.me.role === 'super_admin';
+    }
+
+    // ---------- MODALS / RPC ACTIONS ----------
+    window.openReviewAccountModal = (profileId, defaultStatus = 'verified') => {
+      const p = state.profiles.find(x => x.id === profileId);
+      if (!p) return;
+      openModal(
+        'Review Account Status',
+        `${p.full_name || p.email} (${p.role})`,
+        `<form id="reviewAccountForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">New Status</label>
+            <select id="revStatus" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold">
+              <option value="verified" ${defaultStatus === 'verified' ? 'selected' : ''}>Verified / Approved</option>
+              <option value="under_review" ${defaultStatus === 'under_review' ? 'selected' : ''}>Under Review</option>
+              <option value="rejected" ${defaultStatus === 'rejected' ? 'selected' : ''}>Rejected</option>
+              <option value="suspended" ${defaultStatus === 'suspended' ? 'selected' : ''}>Suspended</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Audit Reason / Note</label>
+            <textarea id="revReason" rows="3" placeholder="e.g. Verified credentials and federation ID" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm"></textarea>
+          </div>
+          <div id="revErr" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-700">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-kenya-green hover:bg-emerald-800 text-white text-xs font-bold">Save Decision</button>
+          </div>
+        </form>`
+      );
+      document.getElementById('reviewAccountForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const st = document.getElementById('revStatus').value;
+        const reason = document.getElementById('revReason').value.trim() || null;
+        const { error } = await sb.rpc('admin_review_account', {
+          p_target_profile_id: profileId,
+          p_new_status: st,
+          p_reason: reason
+        });
+        if (error) {
+          const errEl = document.getElementById('revErr');
+          errEl.textContent = error.message;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        closeModal();
+        showToast(`Account updated to ${st}`);
+        await loadAllData();
+      };
+    };
+
+    window.openVerifyAthleteModal = (athleteId) => {
+      const a = state.athletes.find(x => x.id === athleteId);
+      if (!a) return;
+      openModal(
+        'Verify Athlete Profile',
+        `${a.full_name} · ${a.sport || 'Sport'} (${a.county || 'County'})`,
+        `<form id="verifyAthForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Verification Status</label>
+            <select id="athStatus" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold">
+              <option value="verified" ${a.verification_status === 'verified' ? 'selected' : ''}>Verified</option>
+              <option value="pending" ${a.verification_status === 'pending' ? 'selected' : ''}>Pending</option>
+              <option value="rejected" ${a.verification_status === 'rejected' ? 'selected' : ''}>Rejected</option>
+              <option value="flagged" ${a.verification_status === 'flagged' ? 'selected' : ''}>Flagged</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Verification Note (Logged in Audit)</label>
+            <textarea id="athReason" rows="3" placeholder="Document / academy check completed" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm"></textarea>
+          </div>
+          <div id="athErr" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-700">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-kenya-green hover:bg-emerald-800 text-white text-xs font-bold">Update Verification</button>
+          </div>
+        </form>`
+      );
+      document.getElementById('verifyAthForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const { error } = await sb.rpc('admin_verify_athlete', {
+          p_athlete_id: athleteId,
+          p_new_status: document.getElementById('athStatus').value,
+          p_reason: document.getElementById('athReason').value.trim() || null
+        });
+        if (error) {
+          const errEl = document.getElementById('athErr');
+          errEl.textContent = error.message;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        closeModal();
+        showToast('Athlete verification status updated');
+        await loadAllData();
+      };
+    };
+
+    window.openSafeguardingModal = (athleteId) => {
+      const a = state.athletes.find(x => x.id === athleteId);
+      const sg = state.safeguarding.find(x => x.athlete_id === athleteId) || {};
+      openModal(
+        'Minor Safeguarding Review',
+        `${a ? a.full_name : athleteId} · Kenya Data Protection Act, 2019`,
+        `<form id="sgForm" class="space-y-3">
+          <label class="flex items-center gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 cursor-pointer">
+            <input id="sgIsMinor" type="checkbox" ${sg.is_minor || a?.is_minor ? 'checked' : ''} class="w-4 h-4 accent-kenya-green" />
+            Athlete is a minor (under 18 years)
+          </label>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Guardian Full Name</label>
+            <input id="sgName" value="${esc(sg.guardian_name || '')}" placeholder="Parent / Legal Guardian" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Guardian Phone</label>
+            <input id="sgPhone" value="${esc(sg.guardian_phone || '')}" placeholder="+254..." class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+          </div>
+          <label class="flex items-center gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-kenya-green cursor-pointer">
+            <input id="sgConsent" type="checkbox" ${sg.guardian_consent ? 'checked' : ''} class="w-4 h-4 accent-kenya-green" />
+            Verified Guardian Consent on File
+          </label>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Audit Reason</label>
+            <input id="sgReason" placeholder="Signed consent form verified" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+          </div>
+          <div id="sgErr" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-700">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-kenya-green hover:bg-emerald-800 text-white text-xs font-bold">Save Safeguarding</button>
+          </div>
+        </form>`
+      );
+      document.getElementById('sgForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const { error } = await sb.rpc('admin_update_athlete_safeguarding', {
+          p_athlete_id: athleteId,
+          p_is_minor: document.getElementById('sgIsMinor').checked,
+          p_guardian_name: document.getElementById('sgName').value.trim() || null,
+          p_guardian_phone: document.getElementById('sgPhone').value.trim() || null,
+          p_guardian_consent: document.getElementById('sgConsent').checked,
+          p_reason: document.getElementById('sgReason').value.trim() || null
+        });
+        if (error) {
+          const errEl = document.getElementById('sgErr');
+          errEl.textContent = error.message;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        closeModal();
+        showToast('Safeguarding record updated');
+        await loadAllData();
+      };
+    };
+
+    window.openRoleManageModal = (profileId) => {
+      if (!isSuperAdmin()) return;
+      const p = state.profiles.find(x => x.id === profileId);
+      if (!p) return;
+      openModal(
+        'Super Admin Role Management',
+        `${p.full_name || p.email}`,
+        `<form id="roleForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Role</label>
+              <select id="rmRole" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold">
+                <option value="athlete" ${p.role === 'athlete' ? 'selected' : ''}>athlete</option>
+                <option value="scout" ${p.role === 'scout' ? 'selected' : ''}>scout</option>
+                <option value="coach" ${p.role === 'coach' ? 'selected' : ''}>coach</option>
+                <option value="admin" ${p.role === 'admin' ? 'selected' : ''}>admin</option>
+                <option value="super_admin" ${p.role === 'super_admin' ? 'selected' : ''}>super_admin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Status</label>
+              <select id="rmStatus" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold">
+                <option value="verified" ${p.status === 'verified' ? 'selected' : ''}>verified</option>
+                <option value="pending_approval" ${p.status === 'pending_approval' ? 'selected' : ''}>pending_approval</option>
+                <option value="suspended" ${p.status === 'suspended' ? 'selected' : ''}>suspended</option>
+                <option value="rejected" ${p.status === 'rejected' ? 'selected' : ''}>rejected</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Audit Reason (Required)</label>
+            <input id="rmReason" required placeholder="Reason for role/status change" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+          </div>
+          <div id="rmErr" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-700">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-kenya-green text-white text-xs font-bold">Apply Role Change</button>
+          </div>
+        </form>`
+      );
+      document.getElementById('roleForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const { error } = await sb.rpc('super_admin_manage_admin_role', {
+          p_target_profile_id: profileId,
+          p_new_role: document.getElementById('rmRole').value,
+          p_new_status: document.getElementById('rmStatus').value,
+          p_reason: document.getElementById('rmReason').value.trim()
+        });
+        if (error) {
+          const errEl = document.getElementById('rmErr');
+          errEl.textContent = error.message;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        closeModal();
+        showToast('Role & status updated');
+        await loadAllData();
+      };
+    };
+
+    // ---------- TAB RENDERERS ----------
+    function renderOverview() {
+      const pending = getPendingAccounts();
+      const minorsCount = state.athletes.filter(a => a.is_minor).length;
+      const verifiedScouts = state.scouts.filter(s => ['verified', 'approved'].includes(String(s.verification_status || s.status || '').toLowerCase())).length;
+
+      return `
+        <div class="grid grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4">
+          ${[
+            ['Total Users', state.profiles.length, 'users', 'text-navy-900 bg-slate-100'],
+            ['Pending Approvals', pending.length, 'clock', 'text-kenya-red bg-red-50'],
+            ['Athletes', state.athletes.length, 'trophy', 'text-kenya-green bg-emerald-50'],
+            ['Scouts & Coaches', state.scouts.length, 'search-check', 'text-emerald-800 bg-emerald-50'],
+            ['Minor Profiles', minorsCount, 'shield-alert', 'text-amber-700 bg-amber-50'],
+            ['Audit Events', state.auditLogs.length, 'file-text', 'text-navy-800 bg-slate-100'],
+          ].map(([label, val, icon, cls]) => `
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-gray-500">${esc(label)}</span>
+                <span class="w-8 h-8 rounded-xl flex items-center justify-center ${cls}"><i data-lucide="${icon}" class="w-4 h-4"></i></span>
+              </div>
+              <div class="font-display text-2xl sm:text-3xl font-black text-navy-900">${val}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-7 bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+              <div>
+                <h3 class="font-display font-black text-base text-navy-900">Action Required — Pending Accounts</h3>
+                <p class="text-xs text-gray-500">Approve or reject newly registered athletes, scouts, and coaches</p>
+              </div>
+              <button onclick="switchTab('approvals')" class="text-xs font-bold text-kenya-green hover:underline">View All &rarr;</button>
+            </div>
+            <div class="divide-y divide-gray-100">
+              ${pending.length ? pending.slice(0, 6).map(p => `
+                <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/70">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-navy-900 flex items-center gap-2">${esc(p.full_name || 'Unnamed User')} ${roleBadge(p.role)}</div>
+                    <div class="text-xs text-gray-500 truncate">${esc(p.email)} · ${esc(p.county || 'No county')}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${statusBadge(p.status)}
+                    <button onclick="openReviewAccountModal('${esc(p.id)}','verified')" class="px-3 py-1.5 rounded-lg bg-kenya-green hover:bg-emerald-800 text-white text-xs font-bold">Approve</button>
+                    <button onclick="openReviewAccountModal('${esc(p.id)}','rejected')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold">Reject</button>
+                  </div>
+                </div>
+              `).join('') : `<div class="p-8 text-center text-sm text-gray-500">No pending approvals right now.</div>`}
+            </div>
+          </div>
+
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+              <h3 class="font-display font-black text-base text-navy-900">Recent Audit Activity</h3>
+              <button onclick="switchTab('audit')" class="text-xs font-bold text-kenya-green hover:underline">Full Log &rarr;</button>
+            </div>
+            <div class="divide-y divide-gray-100">
+              ${state.auditLogs.length ? state.auditLogs.slice(0, 7).map(l => `
+                <div class="px-5 py-3 flex items-start justify-between gap-3 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-bold text-navy-900 truncate">${esc(l.action || l.event_type || 'Audit event')}</div>
+                    <div class="text-gray-500 truncate">${esc(l.target_table || '')} ${l.reason ? '· ' + esc(l.reason) : ''}</div>
+                  </div>
+                  <span class="text-[11px] text-gray-400 whitespace-nowrap">${esc(fmtDate(l.created_at))}</span>
+                </div>
+              `).join('') : `<div class="p-8 text-center text-sm text-gray-500">No audit logs recorded yet.</div>`}
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-navy-900 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-kenya-gold">Live Summary</div>
+            <p class="text-sm text-gray-200 mt-1">Verified Scouts/Coaches: <strong>${verifiedScouts}</strong> · Total Registered Profiles: <strong>${state.profiles.length}</strong> · Connected to Supabase <code class="text-emerald-300">otckkigltoajuptzmypv</code></p>
+          </div>
+          <button onclick="switchTab('users')" class="px-4 py-2 rounded-xl bg-kenya-green hover:bg-emerald-700 text-xs font-bold">Manage Users &amp; Roles</button>
+        </div>
+      `;
+    }
+
+    function renderApprovals() {
+      const q = state.search.approvals.toLowerCase();
+      const pending = getPendingAccounts().filter(p =>
+        !q || [p.full_name, p.email, p.role, p.county, p.status].some(v => String(v || '').toLowerCase().includes(q))
+      );
+      const scoutsFiltered = state.scouts.filter(s =>
+        !q || JSON.stringify(s).toLowerCase().includes(q)
+      );
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input value="${esc(state.search.approvals)}" oninput="state.search.approvals=this.value;renderTab()"
+            placeholder="Search pending users, scouts, emails, counties..." class="w-full sm:w-80 px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm" />
+          <span class="text-xs font-bold text-gray-500">${pending.length} pending accounts · ${scoutsFiltered.length} scout records</span>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-gray-100">
+            <h3 class="font-display font-black text-base text-navy-900">Account Approvals Queue (Players, Scouts &amp; Coaches)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-gray-200 text-[11px] uppercase text-gray-500">
+                <tr><th class="px-4 py-3">User</th><th class="px-4 py-3">Role</th><th class="px-4 py-3">County</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Registered</th><th class="px-4 py-3 text-right">Actions</th></tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                ${pending.length ? pending.map(p => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3"><div class="font-bold text-navy-900">${esc(p.full_name || '—')}</div><div class="text-gray-500">${esc(p.email)}</div></td>
+                    <td class="px-4 py-3">${roleBadge(p.role)}</td>
+                    <td class="px-4 py-3 text-gray-700">${esc(p.county || '—')}</td>
+                    <td class="px-4 py-3">${statusBadge(p.status)}</td>
+                    <td class="px-4 py-3 text-gray-500">${esc(fmtDate(p.created_at))}</td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                      <button onclick="openReviewAccountModal('${esc(p.id)}','verified')" class="px-3 py-1.5 rounded-lg bg-kenya-green text-white font-bold">Approve</button>
+                      <button onclick="openReviewAccountModal('${esc(p.id)}','rejected')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-700 font-bold">Reject</button>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">No pending accounts in queue.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-gray-100">
+            <h3 class="font-display font-black text-base text-navy-900">Scouts &amp; Coaches Records</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-gray-200 text-[11px] uppercase text-gray-500">
+                <tr><th class="px-4 py-3">Organization / Scout</th><th class="px-4 py-3">Region / Specialty</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-right">Actions</th></tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                ${scoutsFiltered.length ? scoutsFiltered.map(s => {
+                  const pid = s.profile_id || s.user_id || s.id;
+                  return `<tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 font-bold text-navy-900">${esc(s.full_name || s.organization || s.agency_name || 'Scout')}</td>
+                    <td class="px-4 py-3 text-gray-600">${esc(s.county || s.region || s.sports || '—')}</td>
+                    <td class="px-4 py-3">${statusBadge(s.verification_status || s.status)}</td>
+                    <td class="px-4 py-3 text-right"><button onclick="openReviewAccountModal('${esc(pid)}','verified')" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white font-bold">Review</button></td>
+                  </tr>`;
+                }).join('') : `<tr><td colspan="4" class="px-4 py-8 text-center text-gray-500">No scout or coach records found yet in Supabase.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAthletes() {
+      const q = state.search.athletes.toLowerCase();
+      const st = state.filter.athletesStatus;
+      const list = state.athletes.filter(a =>
+        (st === 'all' || String(a.verification_status || 'pending').toLowerCase() === st) &&
+        (!q || [a.full_name, a.sport, a.county, a.club_academy].some(v => String(v || '').toLowerCase().includes(q)))
+      );
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <input value="${esc(state.search.athletes)}" oninput="state.search.athletes=this.value;renderTab()"
+              placeholder="Search athlete, sport, county..." class="w-64 px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-sm" />
+            <select onchange="state.filter.athletesStatus=this.value;renderTab()" class="px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs font-bold">
+              <option value="all" ${st === 'all' ? 'selected' : ''}>All Statuses</option>
+              <option value="verified" ${st === 'verified' ? 'selected' : ''}>Verified</option>
+              <option value="pending" ${st === 'pending' ? 'selected' : ''}>Pending</option>
+              <option value="flagged" ${st === 'flagged' ? 'selected' : ''}>Flagged</option>
+              <option value="rejected" ${st === 'rejected' ? 'selected' : ''}>Rejected</option>
+            </select>
+          </div>
+          <button onclick="exportAthletesCSV()" class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-gray-200 text-[11px] uppercase text-gray-500">
+              <tr><th class="px-4 py-3">Athlete</th><th class="px-4 py-3">Sport / County</th><th class="px-4 py-3">Club / Academy</th><th class="px-4 py-3">Verification</th><th class="px-4 py-3">Minor</th><th class="px-4 py-3 text-right">Actions</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              ${list.length ? list.map(a => `
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3 font-bold text-navy-900">${esc(a.full_name || '—')}</td>
+                  <td class="px-4 py-3 text-gray-600">${esc(a.sport || '—')} · ${esc(a.county || '—')}</td>
+                  <td class="px-4 py-3 text-gray-600">${esc(a.club_academy || '—')}</td>
+                  <td class="px-4 py-3">${statusBadge(a.verification_status || 'pending')}</td>
+                  <td class="px-4 py-3">${a.is_minor ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">MINOR</span>' : '<span class="text-gray-400">Adult</span>'}</td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                    <button onclick="openVerifyAthleteModal('${esc(a.id)}')" class="px-2.5 py-1.5 rounded-lg bg-kenya-green text-white font-bold">Verify</button>
+                    <button onclick="openSafeguardingModal('${esc(a.id)}')" class="px-2.5 py-1.5 rounded-lg border border-amber-300 text-amber-800 hover:bg-amber-50 font-bold">Safeguarding</button>
+                  </td>
+                </tr>
+              `).join('') : `<tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">No athlete records found in Supabase yet.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    window.exportAthletesCSV = () => {
+      downloadCSV('tsk-athletes.csv',
+        ['ID', 'Name', 'Sport', 'County', 'Club', 'Verification', 'Visibility', 'Is Minor'],
+        state.athletes.map(a => [a.id, a.full_name, a.sport, a.county, a.club_academy, a.verification_status, a.visibility, a.is_minor])
+      );
+    };
+
+    function renderUsers() {
+      const q = state.search.users.toLowerCase();
+      const rf = state.filter.usersRole;
+      const sf = state.filter.usersStatus;
+      const list = state.profiles.filter(p =>
+        (rf === 'all' || p.role === rf) &&
+        (sf === 'all' || p.status === sf) &&
+        (!q || [p.full_name, p.email, p.county, p.role].some(v => String(v || '').toLowerCase().includes(q)))
+      );
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <input value="${esc(state.search.users)}" oninput="state.search.users=this.value;renderTab()"
+              placeholder="Search name, email, county..." class="w-64 px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-sm" />
+            <select onchange="state.filter.usersRole=this.value;renderTab()" class="px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs font-bold">
+              <option value="all" ${rf === 'all' ? 'selected' : ''}>All Roles</option>
+              <option value="athlete" ${rf === 'athlete' ? 'selected' : ''}>Athlete</option>
+              <option value="scout" ${rf === 'scout' ? 'selected' : ''}>Scout</option>
+              <option value="coach" ${rf === 'coach' ? 'selected' : ''}>Coach</option>
+              <option value="admin" ${rf === 'admin' ? 'selected' : ''}>Admin</option>
+              <option value="super_admin" ${rf === 'super_admin' ? 'selected' : ''}>Super Admin</option>
+            </select>
+            <select onchange="state.filter.usersStatus=this.value;renderTab()" class="px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs font-bold">
+              <option value="all" ${sf === 'all' ? 'selected' : ''}>All Statuses</option>
+              <option value="verified" ${sf === 'verified' ? 'selected' : ''}>Verified</option>
+              <option value="pending_approval" ${sf === 'pending_approval' ? 'selected' : ''}>Pending Approval</option>
+              <option value="pending_email" ${sf === 'pending_email' ? 'selected' : ''}>Pending Email</option>
+              <option value="suspended" ${sf === 'suspended' ? 'selected' : ''}>Suspended</option>
+              <option value="rejected" ${sf === 'rejected' ? 'selected' : ''}>Rejected</option>
+            </select>
+          </div>
+          <button onclick="exportUsersCSV()" class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-gray-200 text-[11px] uppercase text-gray-500">
+              <tr><th class="px-4 py-3">Name &amp; Email</th><th class="px-4 py-3">Role</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Email Verified</th><th class="px-4 py-3">Created</th><th class="px-4 py-3 text-right">Actions</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              ${list.length ? list.map(p => `
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3"><div class="font-bold text-navy-900">${esc(p.full_name || '—')}</div><div class="text-gray-500">${esc(p.email)}</div></td>
+                  <td class="px-4 py-3">${roleBadge(p.role)}</td>
+                  <td class="px-4 py-3">${statusBadge(p.status)}</td>
+                  <td class="px-4 py-3 text-gray-600">${p.email_verified_at ? '✓ ' + esc(fmtDate(p.email_verified_at)) : 'No'}</td>
+                  <td class="px-4 py-3 text-gray-500">${esc(fmtDate(p.created_at))}</td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                    <button onclick="openReviewAccountModal('${esc(p.id)}','verified')" class="px-2.5 py-1.5 rounded-lg bg-kenya-green text-white font-bold">Status</button>
+                    ${isSuperAdmin() ? `<button onclick="openRoleManageModal('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-navy-900 text-kenya-gold font-bold">Role</button>` : ''}
+                  </td>
+                </tr>
+              `).join('') : `<tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">No users matched your filter.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    window.exportUsersCSV = () => {
+      downloadCSV('tsk-users.csv',
+        ['ID', 'Full Name', 'Email', 'Role', 'Status', 'County', 'Email Verified At'],
+        state.profiles.map(p => [p.id, p.full_name, p.email, p.role, p.status, p.county, p.email_verified_at])
+      );
+    };
+
+    function renderSafeguarding() {
+      const minors = state.athletes.filter(a => a.is_minor);
+      return `
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+          <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 mt-0.5 text-amber-700"></i>
+          <div><strong>Protected Minor Records (Kenya Data Protection Act, 2019):</strong> Guardian contact numbers are masked in the table view. Every update is logged via <code class="font-mono">admin_update_athlete_safeguarding()</code>.</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-gray-200 text-[11px] uppercase text-gray-500">
+              <tr><th class="px-4 py-3">Athlete</th><th class="px-4 py-3">Guardian Name</th><th class="px-4 py-3">Phone (Masked)</th><th class="px-4 py-3">Consent</th><th class="px-4 py-3 text-right">Action</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              ${minors.length ? minors.map(a => {
+                const sg = state.safeguarding.find(x => x.athlete_id === a.id) || {};
+                return `<tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3 font-bold text-navy-900">${esc(a.full_name)} <span class="text-gray-400 font-normal">(${esc(a.sport || '')})</span></td>
+                  <td class="px-4 py-3 text-gray-700">${esc(sg.guardian_name || 'Not recorded')}</td>
+                  <td class="px-4 py-3 font-mono text-gray-600">${esc(maskPhone(sg.guardian_phone))}</td>
+                  <td class="px-4 py-3">${sg.guardian_consent ? statusBadge('verified') : statusBadge('pending')}</td>
+                  <td class="px-4 py-3 text-right"><button onclick="openSafeguardingModal('${esc(a.id)}')" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white font-bold">Review</button></td>
+                </tr>`;
+              }).join('') : `<tr><td colspan="5" class="px-4 py-8 text-center text-gray-500">No minor athlete profiles recorded yet.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAudit() {
+      const q = state.search.audit.toLowerCase();
+      const list = state.auditLogs.filter(l => !q || JSON.stringify(l).toLowerCase().includes(q));
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input value="${esc(state.search.audit)}" oninput="state.search.audit=this.value;renderTab()"
+            placeholder="Search audit action, table, reason..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-sm" />
+          <button onclick="downloadCSV('tsk-audit-log.csv', ['Time','Action','Target Table','Actor ID','Reason'], state.auditLogs.map(l => [l.created_at, l.action, l.target_table, l.actor_id, l.reason]))"
+            class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+          </button>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-gray-200 text-[11px] uppercase text-gray-500">
+              <tr><th class="px-4 py-3">Timestamp</th><th class="px-4 py-3">Action</th><th class="px-4 py-3">Target</th><th class="px-4 py-3">Reason / Details</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              ${list.length ? list.map(l => `
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3 whitespace-nowrap text-gray-500">${esc(fmtDate(l.created_at))}</td>
+                  <td class="px-4 py-3 font-bold text-navy-900">${esc(l.action || l.event_type || '—')}</td>
+                  <td class="px-4 py-3 font-mono text-gray-600">${esc(l.target_table || '—')}</td>
+                  <td class="px-4 py-3 text-gray-700">${esc(l.reason || (l.details ? JSON.stringify(l.details) : '—'))}</td>
+                </tr>
+              `).join('') : `<tr><td colspan="4" class="px-4 py-8 text-center text-gray-500">No audit log entries match.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderTab() {
+      const titles = {
+        overview: ['Overview', 'Live backend metrics & pending queue'],
+        approvals: ['Approvals Queue', 'Verify or reject players, scouts, and coaches'],
+        athletes: ['Athletes Directory', 'Manage athlete verification & safeguarding flags'],
+        users: ['Users & Roles', 'All registered profiles in public.profiles'],
+        safeguarding: ['Minor Safeguarding', 'Protected guardian consent records (Kenya DPA 2019)'],
+        audit: ['Audit Log', 'Immutable trail of privileged backend actions'],
+      };
+      const [t, s] = titles[state.tab] || titles.overview;
+      document.getElementById('pageTitle').textContent = t;
+      document.getElementById('pageSub').textContent = s;
+
+      const root = document.getElementById('tabContent');
+      root.innerHTML =
+        state.tab === 'approvals' ? renderApprovals() :
+        state.tab === 'athletes' ? renderAthletes() :
+        state.tab === 'users' ? renderUsers() :
+        state.tab === 'safeguarding' ? renderSafeguarding() :
+        state.tab === 'audit' ? renderAudit() :
+        renderOverview();
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.switchTab = (tab) => {
+      state.tab = tab;
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('active', active);
+        if (btn.closest('header')) {
+          btn.className = 'nav-item px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ' +
+            (active ? 'bg-navy-900 text-white active' : 'bg-gray-100 text-gray-700');
+        }
+      });
+      renderTab();
+    };
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => window.switchTab(btn.dataset.tab));
+    });
+
+    async function verifyAndEnter(session) {
+      const { data: prof, error } = await sb.from('profiles')
+        .select('id, full_name, email, role, status')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+      if (error || !prof || !['admin', 'super_admin'].includes(prof.role) || prof.status !== 'verified') {
+        await sb.auth.signOut();
+        const err = document.getElementById('loginError');
+        err.textContent = error
+          ? error.message
+          : 'Access denied. Only verified admin or super_admin accounts may enter this console.';
+        err.classList.remove('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('appView').classList.add('hidden');
+        return;
+      }
+
+      state.session = session;
+      state.me = prof;
+      document.getElementById('adminName').textContent = prof.full_name || 'Administrator';
+      document.getElementById('adminEmail').textContent = prof.email || session.user.email || '';
+      document.getElementById('adminRoleBadge').textContent = prof.role;
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      await loadAllData();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      document.getElementById('admErr').classList.add('hidden');
-      const btn = document.getElementById('admBtn');
-      btn.disabled = true; btn.textContent = 'Signing in...';
-      const email = document.getElementById('admEmail').value.trim().toLowerCase();
-      const password = document.getElementById('admPw').value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      btn.disabled = false; btn.textContent = 'Sign In';
-      if (error) { showErr('Invalid email or password.'); return; }
-      const ok = await verifyAdminSession();
-      if (!ok) showErr('Access denied.');
+      const err = document.getElementById('loginError');
+      err.classList.add('hidden');
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Command Center';
+      if (window.lucide) lucide.createIcons();
+
+      if (error || !data?.session) {
+        err.textContent = error ? error.message : 'Sign-in failed.';
+        err.classList.remove('hidden');
+        return;
+      }
+      await verifyAndEnter(data.session);
     });
 
-    document.getElementById('admLogout').addEventListener('click', async () => {
+    async function doSignOut() {
       await sb.auth.signOut();
-      document.getElementById('consoleView').classList.add('hidden');
+      state.session = null;
+      state.me = null;
+      document.getElementById('appView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
-    });
+    }
+    document.getElementById('signOutBtnDesktop').addEventListener('click', doSignOut);
+    document.getElementById('signOutBtnMobile').addEventListener('click', doSignOut);
+    document.getElementById('refreshBtn').addEventListener('click', () => loadAllData().then(() => showToast('Data refreshed')));
 
-    document.getElementById('refreshBtn').addEventListener('click', loadData);
-    verifyAdminSession();
+    (async () => {
+      if (window.lucide) lucide.createIcons();
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) await verifyAndEnter(session);
+    })();
   </script>
 </body>
 </html>

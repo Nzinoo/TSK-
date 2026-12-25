@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scout Portal — Talent Scout Kenya (TSK)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <div id="portalRoot" class="min-h-screen flex items-center justify-center bg-[#07110e] text-white">
+    <div class="text-sm font-bold text-emerald-200 animate-pulse">Verifying Scout Portal access…</div>
+  </div>
+
+  <script type="module">
+    import { requirePortal, signOutToLogin } from './js/core/auth-guard.js';
+    import { esc, fmtDate, statusBadge } from './js/core/sanitize.js';
+
+    const root = document.getElementById('portalRoot');
+    const auth = await requirePortal('scout', root);
+    if (!auth) throw new Error('Portal access denied');
+
+    const { sb, access } = auth;
+    const state = {
+      tab: 'discover',
+      query: '',
+      sport: '',
+      county: '',
+      athletes: [],
+      shortlist: [],
+      reports: [],
+      scoutProfile: null,
+      notifications: [],
+      errors: []
+    };
+
+    async function loadData() {
+      state.errors = [];
+      const [athRes, slRes, repRes, scRes, nRes] = await Promise.all([
+        sb.from('athletes').select('id, tsk_code, full_name, sport, position, county, club, age_category, stats, verification_status, visibility').order('full_name'),
+        sb.from('saved_athletes').select('*').eq('scout_id', access.user_id),
+        sb.from('scouting_reports').select('*').eq('scout_id', access.user_id).order('created_at', { ascending: false }),
+        sb.from('scouts').select('*').eq('id', access.user_id).maybeSingle(),
+        sb.from('notifications').select('*').eq('user_id', access.user_id).order('created_at', { ascending: false }).limit(30)
+      ]);
+      if (athRes.error) state.errors.push(`athletes: ${athRes.error.message}`); else state.athletes = athRes.data || [];
+      if (slRes.error) state.errors.push(`saved_athletes: ${slRes.error.message}`); else state.shortlist = slRes.data || [];
+      if (repRes.error) state.errors.push(`scouting_reports: ${repRes.error.message}`); else state.reports = repRes.data || [];
+      if (scRes.error) state.errors.push(`scouts: ${scRes.error.message}`); else state.scoutProfile = scRes.data;
+      if (nRes.error) state.errors.push(`notifications: ${nRes.error.message}`); else state.notifications = nRes.data || [];
+      render();
+    }
+
+    function navBtn(id, label) {
+      const active = state.tab === id;
+      return `<button data-tab="${id}" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
+        active ? 'bg-amber-500 text-slate-950 shadow' : 'text-emerald-100/75 hover:bg-white/10 hover:text-white'
+      }">${esc(label)}</button>`;
+    }
+
+    function renderErrors() {
+      if (!state.errors.length) return '';
+      return `<div class="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+        <strong>Database diagnostics:</strong> ${state.errors.map(e => esc(e)).join(' • ')}
+      </div>`;
+    }
+
+    function isSaved(athleteId) {
+      return state.shortlist.some(s => s.athlete_id === athleteId);
+    }
+
+    function renderDiscover() {
+      const sports = [...new Set(state.athletes.map(a => a.sport).filter(Boolean))].sort();
+      const counties = [...new Set(state.athletes.map(a => a.county).filter(Boolean))].sort();
+      const filtered = state.athletes.filter(a => {
+        if (state.query && !`${a.full_name} ${a.position} ${a.club}`.toLowerCase().includes(state.query.toLowerCase())) return false;
+        if (state.sport && a.sport !== state.sport) return false;
+        if (state.county && a.county !== state.county) return false;
+        return true;
+      });
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-[11px] font-bold uppercase text-slate-500">Accessible Athletes</div><div class="text-2xl font-black mt-1">${state.athletes.length}</div></div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-[11px] font-bold uppercase text-slate-500">My Shortlist</div><div class="text-2xl font-black text-amber-600 mt-1">${state.shortlist.length}</div></div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-[11px] font-bold uppercase text-slate-500">My Private Reports</div><div class="text-2xl font-black text-emerald-700 mt-1">${state.reports.length}</div></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <input id="fQuery" value="${esc(state.query)}" placeholder="Search name, position, club..." class="px-3 py-2 rounded-lg border border-slate-300" />
+          <select id="fSport" class="px-3 py-2 rounded-lg border border-slate-300 bg-white"><option value="">All Sports</option>${sports.map(s => `<option ${state.sport === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+          <select id="fCounty" class="px-3 py-2 rounded-lg border border-slate-300 bg-white"><option value="">All Counties</option>${counties.map(c => `<option ${state.county === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+        </div>
+        ${!filtered.length ? `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No athletes match your filters (or none are yet visible under RLS privacy/consent rules).</div>` : `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${filtered.map(a => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-black text-sm text-slate-900">${esc(a.full_name)}</div>
+                <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${statusBadge(a.verification_status)}">${esc(a.verification_status || 'pending')}</span>
+              </div>
+              <div class="text-emerald-700 font-semibold">${esc(a.sport)} • ${esc(a.position)}</div>
+              <div class="text-slate-600">${esc(a.county)} • ${esc(a.age_category || 'Senior')}</div>
+              <div class="text-slate-500">${esc(a.club || 'Unattached')}</div>
+              ${a.stats ? `<div class="text-slate-700 pt-1">${esc(a.stats)}</div>` : ''}
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <button data-sl="${a.id}" class="toggle-sl px-3 py-1.5 rounded-lg border text-[11px] font-bold ${isSaved(a.id) ? 'bg-amber-50 border-amber-300 text-amber-700' : 'border-slate-300 text-slate-700 hover:border-amber-400'}">${isSaved(a.id) ? 'Shortlisted' : '+ Shortlist'}</button>
+              <button data-rep="${a.id}" class="start-rep px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold">Write Report</button>
+            </div>
+          </div>`).join('')}</div>`}`;
+    }
+
+    function renderShortlist() {
+      if (!state.shortlist.length) {
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Your private shortlist is empty. Add athletes from Discover.</div>`;
+      }
+      return `<div class="space-y-3">${state.shortlist.map(s => {
+        const a = state.athletes.find(x => x.id === s.athlete_id);
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="font-black text-sm">${esc(a?.full_name || s.athlete_id)}</div>
+            <div class="text-slate-600">${a ? `${esc(a.sport)} • ${esc(a.position)} • ${esc(a.county)}` : 'Athlete record not currently visible'}</div>
+          </div>
+          <div class="flex gap-2">
+            <button data-rep="${s.athlete_id}" class="start-rep px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Report</button>
+            <button data-sl="${s.athlete_id}" class="toggle-sl px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 font-bold">Remove</button>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    function renderReports() {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 mb-5">
+          <h2 class="text-base font-black mb-1">New Private Scouting Report</h2>
+          <p class="text-xs text-slate-500 mb-3">Visible strictly to you (and Super Admin). Ordinary admins and athletes cannot read your private scouting notes.</p>
+          <div id="repMsg" class="hidden mb-3 p-2.5 rounded-lg text-xs border"></div>
+          <form id="reportForm" class="space-y-3 text-xs">
+            <select name="athlete_id" id="repAthleteId" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="">Select athlete…</option>
+              ${state.athletes.map(a => `<option value="${a.id}">${esc(a.full_name)} — ${esc(a.sport)} (${esc(a.county)})</option>`).join('')}
+            </select>
+            <textarea name="notes" rows="3" required placeholder="Strengths, tactical fit, trial recommendation, private notes..." class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Save Private Report</button>
+          </form>
+        </div>
+        <div class="space-y-3">${state.reports.length ? state.reports.map(r => {
+          const a = state.athletes.find(x => x.id === r.athlete_id);
+          return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-black text-sm">${esc(a?.full_name || r.athlete_id)}</div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] text-slate-400">${esc(fmtDate(r.created_at))}</span>
+                <button data-del-rep="${r.id}" class="del-rep text-rose-600 font-bold hover:underline">Delete</button>
+              </div>
+            </div>
+            <div class="text-slate-700 whitespace-pre-wrap leading-relaxed">${esc(r.notes || r.summary || r.content || '—')}</div>
+          </div>`;
+        }).join('') : `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">No private scouting reports yet.</div>`}</div>`;
+    }
+
+    function renderScoutProfile() {
+      const s = state.scoutProfile || {};
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 text-xs">
+          <h2 class="text-lg font-black">My Scout Profile</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div><span class="text-slate-500 block">Name</span><strong>${esc(access.full_name || access.email)}</strong></div>
+            <div><span class="text-slate-500 block">Verification Status</span><span class="px-2 py-0.5 rounded-full border font-bold ${statusBadge(s.verification_status || access.status)}">${esc(s.verification_status || access.status)}</span></div>
+            <div><span class="text-slate-500 block">Organization</span><strong>${esc(s.organization || s.agency || '—')}</strong></div>
+            <div><span class="text-slate-500 block">Specialization / Region</span><strong>${esc(s.region || s.county || '—')}</strong></div>
+          </div>
+          <p class="text-slate-500">Role and verification status are strictly protected by database triggers and can only be updated by authorized TSK administrators.</p>
+        </div>`;
+    }
+
+    function renderNotifications() {
+      if (!state.notifications.length) return `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No notifications yet.</div>`;
+      return `<div class="space-y-2.5">${state.notifications.map(n => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs">
+          <div class="font-bold text-sm">${esc(n.title)}</div>
+          <div class="text-slate-600 mt-1">${esc(n.body)}</div>
+          <div class="text-[10px] text-slate-400 mt-1">${esc(fmtDate(n.created_at))}</div>
+        </div>`).join('')}</div>`;
+    }
+
+    function render() {
+      const content = state.tab === 'discover' ? renderDiscover()
+        : state.tab === 'shortlist' ? renderShortlist()
+        : state.tab === 'reports' ? renderReports()
+        : state.tab === 'profile' ? renderScoutProfile()
+        : renderNotifications();
+
+      root.className = 'min-h-screen flex flex-col lg:flex-row bg-slate-50 text-slate-900';
+      root.innerHTML = `
+        <aside class="lg:w-64 bg-[#0b1915] text-white p-5 flex flex-col gap-5 shrink-0">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-amber-400">TSK • Scout Portal</div>
+            <div class="text-base font-black mt-1 truncate">${esc(access.full_name || access.email)}</div>
+            <div class="text-[11px] text-emerald-200/70 truncate">Verified Scout</div>
+          </div>
+          <nav class="space-y-1.5 flex-1">
+            ${navBtn('discover', 'Discover Athletes')}
+            ${navBtn('shortlist', `Shortlist (${state.shortlist.length})`)}
+            ${navBtn('reports', `Private Reports (${state.reports.length})`)}
+            ${navBtn('profile', 'My Scout Profile')}
+            ${navBtn('notifications', 'Notifications')}
+          </nav>
+          <div class="space-y-2 pt-4 border-t border-white/10">
+            <a href="index.html" class="block text-center px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Public Showcase</a>
+            <button id="signOutBtn" class="w-full px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-bold border border-rose-400/30">Sign Out</button>
+          </div>
+        </aside>
+        <main class="flex-1 p-5 sm:p-8 max-w-6xl">
+          ${renderErrors()}
+          ${content}
+        </main>`;
+
+      root.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; render(); }));
+      document.getElementById('signOutBtn')?.addEventListener('click', () => signOutToLogin('scout'));
+      document.getElementById('fQuery')?.addEventListener('input', e => { state.query = e.target.value; render(); });
+      document.getElementById('fSport')?.addEventListener('change', e => { state.sport = e.target.value; render(); });
+      document.getElementById('fCounty')?.addEventListener('change', e => { state.county = e.target.value; render(); });
+
+      root.querySelectorAll('.toggle-sl').forEach(b => b.addEventListener('click', async () => {
+        const aid = b.dataset.sl;
+        if (isSaved(aid)) {
+          await sb.from('saved_athletes').delete().eq('scout_id', access.user_id).eq('athlete_id', aid);
+        } else {
+          await sb.from('saved_athletes').insert({ scout_id: access.user_id, athlete_id: aid });
+        }
+        await loadData();
+      }));
+
+      root.querySelectorAll('.start-rep').forEach(b => b.addEventListener('click', () => {
+        state.tab = 'reports';
+        render();
+        const sel = document.getElementById('repAthleteId');
+        if (sel) sel.value = b.dataset.rep;
+      }));
+
+      document.getElementById('reportForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const msg = document.getElementById('repMsg');
+        const { error } = await sb.from('scouting_reports').insert({
+          scout_id: access.user_id,
+          athlete_id: fd.get('athlete_id').toString(),
+          notes: fd.get('notes').toString().trim()
+        });
+        if (error) {
+          msg.className = 'mb-3 p-2.5 rounded-lg text-xs border bg-rose-50 border-rose-200 text-rose-800';
+          msg.textContent = error.message;
+          msg.classList.remove('hidden');
+          return;
+        }
+        await loadData();
+      });
+
+      root.querySelectorAll('.del-rep').forEach(b => b.addEventListener('click', async () => {
+        await sb.from('scouting_reports').delete().eq('id', b.dataset.delRep).eq('scout_id', access.user_id);
+        await loadData();
+      }));
+    }
+
+    await loadData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Talent Scout Kenya (TSK)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#07110e] text-white flex flex-col">
+  <header class="border-b border-emerald-500/20 bg-[#0b1915]/90 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center font-black text-sm text-white shadow">TSK</div>
+        <div>
+          <div class="text-sm font-black tracking-tight leading-none">Talent Scout Kenya</div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400 mt-0.5">Central Portal Gateway</div>
+        </div>
+      </a>
+      <a href="index.html" class="text-xs font-bold text-emerald-200 hover:text-white">&larr; Public Showcase</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-4 py-10">
+    <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Portal Selector -->
+      <div class="lg:col-span-5 space-y-3">
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">Choose Your Portal</h1>
+        <p class="text-sm text-emerald-100/75 leading-relaxed">
+          TSK separates Athlete, Scout, and Admin environments. Selecting a portal does not grant access—your role and verification status are always verified by the database.
+        </p>
+
+        <div id="portalCards" class="space-y-2.5 pt-2">
+          <button type="button" data-portal="athlete" class="portal-tab w-full text-left p-4 rounded-2xl border transition flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-black text-sm shrink-0">A</span>
+            <div>
+              <div class="font-extrabold text-sm">Athlete Portal</div>
+              <div class="text-xs text-emerald-100/70 mt-0.5">Manage your profile, CV, privacy, verification status, and notifications.</div>
+            </div>
+          </button>
+
+          <button type="button" data-portal="scout" class="portal-tab w-full text-left p-4 rounded-2xl border transition flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-black text-sm shrink-0">S</span>
+            <div>
+              <div class="font-extrabold text-sm">Scout Portal</div>
+              <div class="text-xs text-emerald-100/70 mt-0.5">Discover verified talent, manage private shortlists, and write scouting reports.</div>
+            </div>
+          </button>
+
+          <button type="button" data-portal="admin" class="portal-tab w-full text-left p-4 rounded-2xl border transition flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center font-black text-sm shrink-0">AD</span>
+            <div>
+              <div class="font-extrabold text-sm">Admin Portal</div>
+              <div class="text-xs text-emerald-100/70 mt-0.5">Authorized TSK administrators and Super Admins only.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sign-In Card -->
+      <div class="lg:col-span-7 bg-[#0d1d18] border border-emerald-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div>
+            <div id="portalBadge" class="inline-flex px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">Athlete Portal</div>
+            <h2 id="portalHeading" class="text-xl font-black mt-2">Sign in as Athlete</h2>
+          </div>
+          <span class="text-[11px] font-bold text-emerald-100/50">RLS Verified</span>
+        </div>
+
+        <div id="statusBox" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed border"></div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="emailInput" class="block text-xs font-bold text-emerald-100/80 mb-1.5">Email Address</label>
+            <input id="emailInput" type="email" required autocomplete="email" placeholder="you@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#07110e] border border-emerald-500/30 text-sm text-white placeholder-emerald-100/30 focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label for="passwordInput" class="block text-xs font-bold text-emerald-100/80 mb-1.5">Password</label>
+            <input id="passwordInput" type="password" required autocomplete="current-password" placeholder="Enter your password"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#07110e] border border-emerald-500/30 text-sm text-white placeholder-emerald-100/30 focus:outline-none focus:border-emerald-400" />
+          </div>
+          <button id="submitBtn" type="submit"
+            class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition shadow-lg">
+            Verify &amp; Enter Portal
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100/65">
+          <span>New athlete or scout? <a href="index.html#/register" class="text-emerald-300 font-bold hover:underline">Register here</a></span>
+          <span class="text-[11px]">Coaches: dedicated Coach Portal coming soon.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { TSK_CONFIG } from './js/core/config.js';
+    import { getSupabase } from './js/core/supabase.js';
+    import { fetchPortalAccess, portalLabel } from './js/core/auth-guard.js';
+    import { esc } from './js/core/sanitize.js';
+
+    const params = new URLSearchParams(window.location.search);
+    let selectedPortal = ['athlete', 'scout', 'admin'].includes(params.get('portal')) ? params.get('portal') : 'athlete';
+
+    const statusBox = document.getElementById('statusBox');
+    const portalBadge = document.getElementById('portalBadge');
+    const portalHeading = document.getElementById('portalHeading');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function setBox(kind, html) {
+      const cls = kind === 'error'
+        ? 'bg-rose-500/15 border-rose-400/40 text-rose-100'
+        : kind === 'warn'
+        ? 'bg-amber-500/15 border-amber-400/40 text-amber-100'
+        : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-100';
+      statusBox.className = `mb-4 p-3.5 rounded-xl text-xs leading-relaxed border ${cls}`;
+      statusBox.innerHTML = html;
+      statusBox.classList.remove('hidden');
+    }
+
+    function updateTabs() {
+      document.querySelectorAll('.portal-tab').forEach(btn => {
+        const active = btn.dataset.portal === selectedPortal;
+        btn.className = `portal-tab w-full text-left p-4 rounded-2xl border transition flex items-start gap-3 ${
+          active
+            ? 'bg-emerald-600/20 border-emerald-400 shadow-lg'
+            : 'bg-[#0d1d18] border-emerald-500/20 hover:border-emerald-500/40'
+        }`;
+      });
+      portalBadge.textContent = portalLabel(selectedPortal);
+      portalHeading.textContent = selectedPortal === 'admin' ? 'Administrator Sign In' : `Sign in to ${portalLabel(selectedPortal)}`;
+      submitBtn.textContent = `Verify & Enter ${portalLabel(selectedPortal)}`;
+    }
+
+    document.querySelectorAll('.portal-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPortal = btn.dataset.portal;
+        statusBox.classList.add('hidden');
+        updateTabs();
+      });
+    });
+
+    async function routeByServerAccess(access) {
+      if (!access || !access.authenticated) {
+        setBox('error', 'Authentication did not return an active session. Please try again.');
+        return;
+      }
+      if (!access.profile_exists) {
+        setBox('error', 'Your account exists in Auth, but no TSK profile record was found. Contact an administrator.');
+        return;
+      }
+      if (access.allowed_portal === selectedPortal) {
+        setBox('ok', `Verified as <strong>${esc(access.role)}</strong>. Redirecting to ${esc(portalLabel(selectedPortal))}…`);
+        window.location.href = TSK_CONFIG.PORTALS[selectedPortal];
+        return;
+      }
+      if (access.status === 'pending_email' || !access.email_verified) {
+        setBox('warn', 'Your email address is not yet verified. Please click the confirmation link in your email before signing in.');
+        return;
+      }
+      if (access.status === 'pending_approval') {
+        setBox('warn', `Your <strong>${esc(access.role)}</strong> account is awaiting administrator approval.`);
+        return;
+      }
+      if (access.status === 'suspended' || access.status === 'rejected') {
+        setBox('error', `Access blocked: your account status is <strong>${esc(access.status)}</strong>.`);
+        return;
+      }
+      if (access.role === 'coach' && selectedPortal === 'scout') {
+        setBox('warn', 'Coach accounts are kept separate from the Scout Portal until the dedicated Coach & Organization Portal launches.');
+        return;
+      }
+      const redirectHint = access.allowed_portal
+        ? ` <a href="${TSK_CONFIG.PORTALS[access.allowed_portal]}" class="underline font-bold text-white ml-1">Go to your ${esc(portalLabel(access.allowed_portal))} &rarr;</a>`
+        : '';
+      setBox('error', `Denied: your account (<strong>${esc(access.role)}</strong>) is not authorized for the <strong>${esc(portalLabel(selectedPortal))}</strong>.${redirectHint}`);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verifying…';
+      try {
+        const sb = getSupabase();
+        const email = document.getElementById('emailInput').value.trim();
+        const password = document.getElementById('passwordInput').value;
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        const { access } = await fetchPortalAccess();
+        await routeByServerAccess(access);
+      } catch (err) {
+        setBox('error', esc(err?.message || 'Sign-in failed. Please check your credentials and try again.'));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = `Verify & Enter ${portalLabel(selectedPortal)}`;
+      }
+    });
+
+    updateTabs();
+
+    // Check existing session gently (shows shortcut without auto-bypassing portal choice)
+    (async () => {
+      try {
+        const { authenticated, access } = await fetchPortalAccess();
+        if (authenticated && access?.allowed_portal) {
+          setBox('ok', `Already signed in as <strong>${esc(access.full_name || access.email)}</strong> (${esc(access.role)}). <a href="${TSK_CONFIG.PORTALS[access.allowed_portal]}" class="underline font-bold text-white ml-1">Open ${esc(portalLabel(access.allowed_portal))} &rarr;</a>`);
+        }
+      } catch {
+        // Ignore silent session check errors
+      }
+    })();
+  </script>
+</body>
+</html>
